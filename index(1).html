@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#173b2c"><title>RDP v1.33 · Fotografías en IndexedDB · Registros independientes</title>
+<style>
+:root{--bg:#f3f6f3;--panel:#fff;--ink:#17251d;--muted:#64736a;--line:#dce5de;--green:#1f6b45;--green2:#e7f2eb;--red:#a83232;--shadow:0 4px 18px #193b2410}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}header{background:#173b2c;color:#fff;padding:15px 16px 13px;position:sticky;top:0;z-index:5;box-shadow:var(--shadow)}.clock{font-size:clamp(21px,5vw,28px);font-weight:750;letter-spacing:.3px;font-variant-numeric:tabular-nums}.brand{font-size:12px;opacity:.8;margin-top:3px}.collection-status{display:inline-flex;align-items:center;gap:8px;margin-top:9px;padding:7px 13px;border-radius:10px;font-weight:800;letter-spacing:.3px}.collection-status.yes{background:#167a37;color:#fff}.collection-status.no{background:#b42323;color:#fff}.collection-status small{font-size:11px;font-weight:600;opacity:.95}.wrap{max-width:1100px;margin:auto;padding:14px}.tabs{display:flex;gap:7px;overflow:auto;padding:2px 0 12px;scrollbar-width:thin}.resetbar{display:flex;justify-content:flex-end;padding:0 0 10px}.resetbar .btn{white-space:normal}.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 13px;white-space:nowrap;font-weight:650;color:#425248}.tab.active{background:var(--green);border-color:var(--green);color:#fff}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;box-shadow:var(--shadow);margin-bottom:13px}.headrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1{font-size:20px;margin:0}h2{font-size:16px;margin:0 0 10px}.sub{color:var(--muted);font-size:13px;margin-top:5px}.btn{border:0;border-radius:10px;padding:10px 13px;font-weight:700;background:var(--green);color:#fff;cursor:pointer}.btn.secondary{background:var(--green2);color:var(--green)}.btn.danger{background:#f9e9e9;color:var(--red)}.btn.small{padding:7px 9px;font-size:12px}.tablewrap{overflow-x:auto;overflow-y:visible;border:1px solid var(--line);border-radius:10px;margin-top:12px;max-width:100%;-webkit-overflow-scrolling:touch}table{border-collapse:collapse;width:100%;min-width:760px;background:#fff}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:13px;vertical-align:top}th{background:#f0f5f1;font-weight:750;position:sticky;top:0}tr:last-child td{border-bottom:0}#content[data-table='DATOS PERSONALES'] table{min-width:1900px}#content[data-table='DATOS PERSONALES'] th{white-space:normal;min-width:105px;max-width:150px}#content[data-table='DATOS PERSONALES'] td{min-width:105px;max-width:180px;overflow-wrap:anywhere}.empty{padding:24px;text-align:center;color:var(--muted)}.actions{display:flex;gap:6px;flex-wrap:wrap}.gridform{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:11px}.field label{display:block;font-size:12px;font-weight:700;color:#526258;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;border:1px solid #cfdad2;border-radius:9px;padding:10px;background:#fff;color:var(--ink);font:inherit}.field textarea{min-height:80px}.modal{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;justify-content:center;z-index:20;padding:10px}.modal.open{display:flex}.dialog{background:#fff;border-radius:17px 17px 12px 12px;padding:17px;width:min(760px,100%);max-height:90vh;overflow:auto}.dialogtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.note{background:#f0f6f1;border-radius:10px;padding:10px 12px;color:#405448;font-size:13px;margin-top:12px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px;margin-top:13px}.stat{background:#f2f6f3;border-radius:11px;padding:12px}.stat b{display:block;font-size:22px}.stat span{font-size:12px;color:var(--muted)}.sheet{overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:12px}.sheet table{min-width:900px;table-layout:fixed}.sheet td,.sheet th{padding:4px}.sheet input{width:100%;min-width:45px;border:1px solid transparent;border-radius:4px;padding:7px 5px;font:13px system-ui;background:transparent}.sheet input:focus{outline:1px solid var(--green);background:#fff}.general-sheet{display:flex;align-items:stretch;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin-top:12px;-webkit-overflow-scrolling:touch}.general-col{flex:0 0 178px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}.general-col h3{font-size:12px;line-height:1.35;min-height:58px;margin:0;padding:10px 8px;background:#f0f5f1;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.general-cell{padding:7px;border-bottom:1px solid var(--line)}.general-cell:last-child{border-bottom:0}.general-cell input{width:100%;min-width:0;border:1px solid #cfdad2;border-radius:7px;padding:9px 7px;font:13px system-ui;background:#fff;color:var(--ink)}.general-add{margin:7px;width:calc(100% - 14px)}.photo{width:58px;height:58px;object-fit:cover;border-radius:8px;background:#edf1ed}.muted{color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 0 25px}
+
+/* Ajustes de visualización v1.27 */
+.tablewrap,.sheet{max-height:72vh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.tablewrap table,.sheet table{width:max-content;min-width:100%;table-layout:auto;border-collapse:separate;border-spacing:0}
+.tablewrap th,.tablewrap td,.sheet th,.sheet td{white-space:normal;overflow-wrap:anywhere;max-width:260px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tablewrap th:last-child,.tablewrap td:last-child,.sheet th:last-child,.sheet td:last-child{border-right:0}
+.tablewrap thead th{position:sticky;top:0;z-index:5;background:#f0f5f1;box-shadow:0 1px 0 var(--line)}
+#content[data-table='DATOS PERSONALES'] .tablewrap table{min-width:max-content}
+#content[data-table='DATOS PERSONALES'] .tablewrap th:nth-child(1),#content[data-table='DATOS PERSONALES'] .tablewrap td:nth-child(1){position:sticky;left:0;min-width:128px;width:128px;max-width:128px;background:#fff;z-index:3}
+#content[data-table='DATOS PERSONALES'] .tablewrap thead th:nth-child(1){z-index:7;background:#e8f0ea}
+#content[data-table='DATOS DE PONEDORAS'] .tablewrap th:first-child,#content[data-table='DATOS DE PONEDORAS'] .tablewrap td:first-child{position:sticky;left:0;min-width:115px;width:115px;max-width:115px;background:#fff;z-index:3}
+#content[data-table='DATOS DE PONEDORAS'] .tablewrap thead th:first-child{z-index:7;background:#e8f0ea}
+.sheet tbody tr:first-child td{position:sticky;top:0;z-index:4;background:#e8f0ea}
+.photo{cursor:zoom-in;transition:transform .12s}
+.photo-lightbox{position:fixed;inset:0;z-index:100;background:#000e;display:none;align-items:center;justify-content:center;padding:14px}
+.photo-lightbox.open{display:flex}
+.photo-lightbox img{max-width:100%;max-height:88vh;object-fit:contain;border-radius:8px;box-shadow:0 8px 40px #0008}
+.photo-lightbox button{position:absolute;top:14px;right:14px}
+
+.registry-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(160deg,#eaf2ec,#f7f9f7)}
+.registry-card{width:min(620px,100%);background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+.registry-brand{font-size:13px;font-weight:900;letter-spacing:3px;color:var(--green);margin-bottom:8px}
+.registry-card h1{font-size:25px;margin:0 0 6px}.registry-card>.sub{margin:0 0 18px}
+.registry-list{display:grid;gap:9px;margin:16px 0}
+.registry-item{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:11px;background:#fff}
+.registry-open{flex:1;text-align:left;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:750;padding:5px;min-width:0;overflow-wrap:anywhere}
+.registry-actions{display:flex;gap:5px;flex-wrap:wrap}
+.registry-empty{padding:18px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+.app-toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}.app-toolbar strong{flex:1;min-width:110px;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+
+</style></head>
+<body>
+<section id="registryScreen" class="registry-screen">
+  <div class="registry-card">
+    <div class="registry-brand">RDP</div>
+    <h1>Seleccionar registro</h1>
+    <p class="sub">Cada registro guarda sus propios pollos, camadas, ciclos, huevos y fotografías.</p>
+    <div id="registryList" class="registry-list"></div>
+    <button class="btn" id="createRegistry" type="button">+ Crear registro</button>
+  </div>
+</section>
+<header id="appHeader" hidden><div class="clock" id="clock">V/04/12/2026 19:36</div><div class="brand">RDP · Registro y control de pollos</div><div id="collectionStatus" class="collection-status no"><span id="collectionValue">NO</span><small id="collectionLabel">No es día de recogida</small></div></header>
+<main class="wrap" id="appMain" hidden>
+<div class="app-toolbar"><button class="btn secondary small" id="backToRegistry" type="button">← Registros</button><strong id="activeRegistryName"></strong><button class="btn danger small" id="resetAll" type="button">VACIAR ESTE REGISTRO</button></div>
+<nav class="tabs" id="tabs"></nav>
+<section class="panel" id="content"></section>
+<footer>RDP v1.33 · Fotografías en IndexedDB · Registros independientes. Los datos se guardan en este dispositivo.</footer>
+</main>
+<div class="photo-lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada"><button class="btn secondary small" id="closePhotoLightbox" type="button">Cerrar</button><img id="photoLightboxImage" alt="Foto ampliada"></div>
+<div class="modal" id="modal"><div class="dialog"><div class="dialogtop"><h2 id="formTitle">Nuevo registro</h2><button class="btn secondary small" id="closeModal">Cerrar</button></div><form id="recordForm"><div class="gridform" id="formFields"></div><div class="actions" style="margin-top:16px"><button class="btn" type="submit">Guardar</button><button class="btn secondary" type="button" id="cancelForm">Cancelar</button></div></form></div></div>
+<div class="modal" id="cycleModal"><div class="dialog"><div class="dialogtop"><h2>Agregar ciclo</h2><button class="btn secondary small" id="closeCycleModal" type="button">Cerrar</button></div><form id="cycleForm"><div class="gridform"><div class="field"><label for="cycleName">CICLO</label><select id="cycleName" required><option value="">Elegir ciclo</option><option>Alfa</option><option>Beta</option><option>Gama</option></select></div><div class="field"><label for="cycleSeason">ESTACIÓN</label><select id="cycleSeason" required><option value="">Elegir letra</option><option value="p">p · Primavera</option><option value="v">v · Verano</option><option value="o">o · Otoño</option><option value="i">i · Invierno</option></select></div><div class="field"><label for="cycleStart">FECHA Y HORA DE INICIO</label><input id="cycleStart" type="datetime-local" required></div><div class="field"><label for="cycleEnd">FECHA Y HORA DE FINALIZACIÓN</label><input id="cycleEnd" type="datetime-local" required></div></div><div class="note">El ciclo se guardará automáticamente en CICLO ACTUAL si está vacío; de lo contrario, ocupará el primer espacio disponible de PRÓXIMOS 3 CICLOS.</div><div class="actions" style="margin-top:16px"><button class="btn" type="submit">Guardar ciclo</button><button class="btn secondary" type="button" id="cancelCycleForm">Cancelar</button></div></form></div></div>
+<div class="modal" id="prpModal"><div class="dialog"><div class="dialogtop"><h2>Configurar PRP</h2><button class="btn secondary small" id="closePRPModal" type="button">Cerrar</button></div><form id="prpForm"><div class="gridform"><div class="field"><label for="prpPeriod">PERÍODO</label><input id="prpPeriod" type="number" min="1" step="1" required inputmode="numeric"></div><div class="field"><label for="prpMode">MÉTODO DE SELECCIÓN</label><select id="prpMode" required><option value="random">Aleatoria automática</option><option value="manual">Manual</option></select></div><div class="field" id="prpLetterField"><label for="prpLetter">PONEDORA ELEGIDA</label><select id="prpLetter"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option><option>J</option><option>K</option><option>L</option><option>M°</option></select></div></div><div class="note">La PRP elegida reina durante todo su período: desde el inicio de Alfa hasta el último minuto de Gama. Al comenzar Gama de cada período se selecciona aleatoriamente la PRP del período siguiente. La PRP del período actual no cambia hasta que comience ese período.</div><div class="actions" style="margin-top:16px"><button class="btn" type="submit">Guardar PRP</button><button class="btn secondary" type="button" id="cancelPRPForm">Cancelar</button></div></form></div></div>
+<div class="modal" id="camadaModal"><div class="dialog"><div class="dialogtop"><h2>Agregar camada</h2><button class="btn secondary small" id="closeCamadaModal" type="button">Cerrar</button></div><form id="camadaForm"><div class="gridform"><div class="field"><label for="newCamadaId">ID CAMADA</label><input id="newCamadaId" required type="text" placeholder="Ej.: 0A051226" autocomplete="off"></div><div class="field"><label for="newCamadaQty">CANTIDAD DE POLLOS</label><input id="newCamadaQty" required type="number" min="1" step="1" inputmode="numeric" placeholder="Ej.: 8"></div></div><div class="note">Se crearán automáticamente tantos registros individuales en DATOS PERSONALES como pollos indiques, y la cantidad se reflejará en DATOS DE CAMADA.</div><div class="actions" style="margin-top:16px"><button class="btn" type="submit">Guardar camada</button><button class="btn secondary" type="button" id="cancelCamadaForm">Cancelar</button></div></form></div></div>
+<script>
+const schemas={
+'DATOS PERSONALES':[
+['NOMBRE','text'],['CAMADA','text'],['EDAD','text'],['SEXO','select',['M','F','ND']],['JERARQUIA','text'],['ETAPA','text'],['TIPO R','text'],['CANTA','select',['SI','NO','ND']],['PONE','select',['SI','NO','ND']],['PONIENDO','text'],['DIA DE ULTIMA P','date'],['DIA DE PRIMERA P','date'],['ENCUBANDO','text'],['TIPO DE PONEDORA','text'],['C/PONEDORA','text'],['N/PONEDORA','text'],['I/PONEDORA','select',['SI','NO']],['DESAPARECIDO','date'],['ELIM 27 DIA','date'],['ID FOTO','text']],
+'DATOS GENERALES':[['TOTAL GENERAL ACTUAL','number'],['TOTAL M','number'],['TOTAL F','number'],['TOTAL GENERAL ACUMULADO','number'],['FECHA DE LA ULTIMA ACTUALIZACIÓN','text'],['MAXIMO DE PONEDORAS','text'],['DR','text'],['CICLO ALFA','text'],['CICLO BETA','text'],['CICLO GAMA','text'],['PRP','text'],['PERIODO ACTUAL','number'],['CICLO ACTUAL','text'],['PROXIMOS 3 CICLOS','text']],
+'DATOS DE PONEDORAS':[['NOMBRE','text'],['TIPO','text'],['CICLO','text'],['NIVEL','text'],['PRP','select',['SI','NO']],['INMOVILIDAD','select',['SI','NO']],['I-INM','date'],['F-INM','date']],
+'DATOS DE CAMADA':[['ID CAMADA','text'],['CANT.','number'],['NO. CAMADA','number'],['DIA','number'],['MES','number'],['AÑO','number']],
+'FOTO':[['ID FOTO','text'],['FOTO','file'],['ACTUALIZACIÓN','date']]
+};
+const names=['DATOS PERSONALES','DATOS GENERALES','DATOS DE PONEDORAS','DATOS DE CAMADA','NOMBRE','FOTO'];
+let db={};let current=names[0],editIndex=null;
+const $=s=>document.querySelector(s);
+const REGISTRY_KEY='rdp_registry_v1';
+// Fotografías fuera de localStorage: IndexedDB conserva blobs por registro.
+const PHOTO_DB='RDP_Photos_v1', PHOTO_STORE='photos';
+let photoDbPromise=null, photoObjectUrls=[];
+function openPhotoDB(){if(photoDbPromise)return photoDbPromise;photoDbPromise=new Promise((resolve,reject)=>{const req=indexedDB.open(PHOTO_DB,1);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(PHOTO_STORE))d.createObjectStore(PHOTO_STORE,{keyPath:'key'});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});return photoDbPromise;}
+async function putPhoto(key,blob){const d=await openPhotoDB();return new Promise((resolve,reject)=>{const tx=d.transaction(PHOTO_STORE,'readwrite');tx.objectStore(PHOTO_STORE).put({key,blob,updated:Date.now()});tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
+async function getPhoto(key){const d=await openPhotoDB();return new Promise((resolve,reject)=>{const q=d.transaction(PHOTO_STORE,'readonly').objectStore(PHOTO_STORE).get(key);q.onsuccess=()=>resolve(q.result?.blob||null);q.onerror=()=>reject(q.error);});}
+async function deletePhoto(key){if(!key)return;const d=await openPhotoDB();return new Promise((resolve,reject)=>{const tx=d.transaction(PHOTO_STORE,'readwrite');tx.objectStore(PHOTO_STORE).delete(key);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
+function photoKey(id,photoId){return `${id}::${photoId}`;}
+function dataUrlBlob(url){const [head,data]=url.split(',');const mime=(head.match(/data:([^;]+)/)||[])[1]||'image/jpeg';const bin=atob(data);const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new Blob([bytes],{type:mime});}
+async function compressPhoto(file){const bitmap=await createImageBitmap(file);const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close?.();return await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('No se pudo comprimir la imagen')),'image/jpeg',0.82));}
+async function migrateRegistryPhotos(rec){let changed=false;for(const row of rec.data?.FOTO||[]){const value=row.FOTO;if(typeof value==='string'&&value.startsWith('data:image/')){const id=String(row['ID FOTO']||`foto-${Date.now()}-${Math.random().toString(36).slice(2)}`);const key=photoKey(rec.id,id);await putPhoto(key,dataUrlBlob(value));row['ID FOTO']=id;row.__photoKey=key;row.FOTO='';changed=true;} }if(changed)persistRegistry();}
+async function hydratePhotoImages(root){photoObjectUrls.forEach(URL.revokeObjectURL);photoObjectUrls=[];const imgs=[...root.querySelectorAll('[data-photo-key]')];for(const img of imgs){try{const blob=await getPhoto(img.dataset.photoKey);if(blob){const url=URL.createObjectURL(blob);photoObjectUrls.push(url);img.src=url;}}catch(e){img.alt='Foto no disponible';}}}
+
+let registry={records:[],activeId:null};let activeLoaded=false;
+function emptyDatabase(){const out={};names.forEach(n=>out[n]=[]);out.NOMBRE_GRID=Array.from({length:27},()=>Array.from({length:15},()=>''));return out}
+function normalizeDatabase(data){const out=(data&&typeof data==='object')?data:emptyDatabase();names.forEach(n=>{if(!out[n])out[n]=[]});if(!out.NOMBRE_GRID)out.NOMBRE_GRID=Array.from({length:27},()=>Array.from({length:15},()=>''));return out}
+function persistRegistry(){localStorage.setItem(REGISTRY_KEY,JSON.stringify(registry))}
+function loadRegistry(){
+ try{const saved=localStorage.getItem(REGISTRY_KEY);if(saved){const parsed=JSON.parse(saved);if(parsed&&Array.isArray(parsed.records)){registry=parsed;registry.records=registry.records.filter(r=>r&&r.id&&r.name);return}}}catch(e){}
+ // Migración: los datos antiguos rdp_v1 pasan intactos al primer registro.
+ let legacy=null;try{const raw=localStorage.getItem('rdp_v1');if(raw)legacy=JSON.parse(raw)}catch(e){}
+ registry={records:[],activeId:null};
+ if(legacy&&typeof legacy==='object'&&Object.keys(legacy).length){const rec={id:'registro-'+Date.now(),name:'Registro principal',data:normalizeDatabase(legacy)};registry.records.push(rec);registry.activeId=rec.id;}
+ try{persistRegistry();}catch(e){alert('No se pudo preparar el almacenamiento de registros. Tus datos anteriores siguen conservados en este dispositivo.');}
+}
+function load(){const rec=registry.records.find(r=>r.id===registry.activeId);db=rec?normalizeDatabase(rec.data):emptyDatabase();activeLoaded=!!rec;}
+function save(){try{const rec=registry.records.find(r=>r.id===registry.activeId);if(!rec||!activeLoaded)return false;rec.data=db;persistRegistry();return true}catch(e){alert('No se pudo guardar. Es posible que el almacenamiento del navegador esté lleno.');return false}}
+function showRegistry(){ $('#registryScreen').hidden=false;$('#appHeader').hidden=true;$('#appMain').hidden=true;renderRegistry() }
+async function openRegistry(id){const target=registry.records.find(r=>r.id===id);if(!target)return; if(registry.activeId&&registry.activeId!==id)save();registry.activeId=id;current=names[0];editIndex=null;load();try{await migrateRegistryPhotos(target);persistRegistry()}catch(e){};$('#registryScreen').hidden=true;$('#appHeader').hidden=false;$('#appMain').hidden=false;$('#activeRegistryName').textContent=target.name;syncCamadas();{const g=(db['DATOS GENERALES']&&db['DATOS GENERALES'][0])||{};const v=Array.isArray(g['PERIODO ACTUAL'])?g['PERIODO ACTUAL'][0]:g['PERIODO ACTUAL'];if(v&&Number(v)>0)getPRPState().currentPeriod=Math.floor(Number(v));}save();tick();rotateCyclesIfNeeded();processEggAutomation();syncReign();processAutomaticDeletions();syncFemalePonerFields();applyImmobilizationStates();save();render()}
+function renderRegistry(){const list=$('#registryList');list.innerHTML=registry.records.length?registry.records.map(r=>`<div class="registry-item"><button class="registry-open" type="button" data-open-registry="${esc(r.id)}">${esc(r.name)}</button><div class="registry-actions"><button class="btn secondary small" type="button" data-rename-registry="${esc(r.id)}">Renombrar</button><button class="btn danger small" type="button" data-delete-registry="${esc(r.id)}">Eliminar</button></div></div>`).join(''):'<div class="registry-empty">Todavía no hay registros. Crea uno para comenzar.</div>';list.querySelectorAll('[data-open-registry]').forEach(b=>b.onclick=()=>openRegistry(b.dataset.openRegistry));list.querySelectorAll('[data-rename-registry]').forEach(b=>b.onclick=()=>{const r=registry.records.find(x=>x.id===b.dataset.renameRegistry);if(!r)return;const name=prompt('Escribe el nuevo nombre del registro:',r.name);if(name===null)return;const clean=name.trim();if(!clean){alert('El nombre no puede estar vacío.');return}if(registry.records.some(x=>x.id!==r.id&&x.name.toLowerCase()===clean.toLowerCase())){alert('Ya existe un registro con ese nombre.');return}r.name=clean;try{persistRegistry();renderRegistry();if(registry.activeId===r.id)$('#activeRegistryName').textContent=clean}catch(e){alert('No se pudo guardar el nuevo nombre.')}});list.querySelectorAll('[data-delete-registry]').forEach(b=>b.onclick=()=>{const r=registry.records.find(x=>x.id===b.dataset.deleteRegistry);if(!r)return;if(!confirm(`¿Eliminar el registro «${r.name}» y todos sus datos? Esta acción no se puede deshacer.`))return;registry.records=registry.records.filter(x=>x.id!==r.id);if(registry.activeId===r.id){registry.activeId=null;activeLoaded=false}try{persistRegistry();renderRegistry()}catch(e){alert('No se pudo eliminar el registro.')}})}
+$('#createRegistry').onclick=()=>{const name=prompt('Nombre del nuevo registro:');if(name===null)return;const clean=name.trim();if(!clean){alert('Escribe un nombre para el registro.');return}if(registry.records.some(r=>r.name.toLowerCase()===clean.toLowerCase())){alert('Ya existe un registro con ese nombre.');return}const rec={id:'registro-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),name:clean,data:emptyDatabase()};registry.records.push(rec);try{persistRegistry();openRegistry(rec.id)}catch(e){registry.records=registry.records.filter(r=>r.id!==rec.id);alert('No se pudo crear el registro. Comprueba el espacio disponible.')}};
+$('#backToRegistry').onclick=()=>{save();showRegistry()};
+function resetAllRecords(){const rec=registry.records.find(r=>r.id===registry.activeId);if(!rec)return;const message=`¿VACIAR EL REGISTRO «${rec.name}»?\n\nSe borrarán todos los datos de este registro, incluidas aves, ponedoras, fotos, camadas, ciclos, períodos, PRP, niveles y configuraciones.\n\nLos demás registros no serán afectados. Esta acción no se puede deshacer.`;if(!confirm(message))return;db=emptyDatabase();rec.data=db;current=names[0];editIndex=null;if(!save())return;render();alert(`El registro «${rec.name}» está vacío.`)}
+$('#resetAll').addEventListener('click',resetAllRecords);
+function isEggCollectionDay(d=new Date()){const weekday=d.getDay(),day=d.getDate(),month=d.getMonth()+1;if(weekday===0||weekday===1||weekday===2)return day%2===1;if(weekday===3)return day%2===month%2;return day%2===0}
+function updateCollectionIndicator(d=new Date()){const yes=isEggCollectionDay(d),box=$('#collectionStatus');if(!box)return;box.classList.toggle('yes',yes);box.classList.toggle('no',!yes);$('#collectionValue').textContent=yes?'SI':'NO';$('#collectionLabel').textContent=yes?'Día de recogida':'No es día de recogida'}
+function tick(){let d=new Date(),days=['D','L','M','X','J','V','S'];let p=n=>String(n).padStart(2,'0');$('#clock').textContent=`${days[d.getDay()]}/${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;updateCollectionIndicator(d)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderTabs(){$('#tabs').innerHTML=names.map(n=>`<button class="tab ${n===current?'active':''}" data-tab="${n}">${n}</button>`).join('');document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{current=b.dataset.tab;render()})}
+function render(){renderTabs();let el=$('#content');el.dataset.table=current;if(current==='NOMBRE'){renderGrid(el);return}if(current==='DATOS GENERALES'){renderGeneral(el);return}if(current==='DATOS DE PONEDORAS'){renderPonedoras(el);return}let rows=db[current]||[];let fields=schemas[current];let automaticCamada=current==='DATOS DE CAMADA';el.innerHTML=`<div class="headrow"><div><h1>${current}</h1><div class="sub">${rows.length} registro(s)</div></div><div class="actions">${automaticCamada?'<button class="btn" id="addCamada">+ Agregar camada</button>':(current==='DATOS GENERALES'&&rows.length?'<button class="btn" id="editGeneral">Editar datos</button>':'<button class="btn" id="add">+ Añadir registro</button>')}</div></div>${automaticCamada?'<div class="note">Esta tabla se completa automáticamente al registrar pollos en DATOS PERSONALES. CANT. cuenta los pollos de cada camada.</div>':''}<div class="tablewrap"><table><thead><tr>${fields.map(f=>`<th>${f[0]}</th>`).join('')}${automaticCamada?'':'<th>ACCIONES</th>'}</tr></thead><tbody>${rows.length?rows.map((r,i)=>`<tr>${fields.map(f=>`<td>${current==='DATOS PERSONALES'&&f[0]==='PONIENDO'&&r.SEXO==='F'&&r.PONE==='SI'?`${eggCount(r)} <button class="btn small" data-egg-add="${i}" ${r.SEXO!=='F'||r.PONE!=='SI'||isBrooding(r)?'disabled':''}>+1H</button>`:current==='DATOS PERSONALES'&&f[0]==='ENCUBANDO'&&r.SEXO==='F'&&r.PONE==='SI'?`${esc(r.ENCUBANDO)||'NO'} ${isBrooding(r)?`<button class="btn danger small" data-brood-stop="${i}">Finalizar</button>`:canStartBrooding(r)?`<button class="btn secondary small" data-brood-start="${i}">Iniciar</button>`:''}`:current==='DATOS PERSONALES'&&f[0]==='DESAPARECIDO'?(r.DESAPARECIDO?`${esc(r.DESAPARECIDO)} <button class="btn secondary small" data-appeared="${i}">Apareció</button>`:`<button class="btn secondary small" data-missing-today="${i}">Marcar desaparecido hoy</button>`):f[1]==='file'?(r.__photoKey?`<img class="photo" alt="Foto" data-photo-preview data-photo-key="${esc(r.__photoKey)}">`:'—'):esc(r[f[0]])||'—'}</td>`).join('')}${automaticCamada?'':`<td><div class="actions"><button class="btn secondary small" data-edit="${i}">Editar</button><button class="btn danger small" data-del="${i}">Eliminar</button></div></td>`}</tr>`).join(''):`<tr><td class="empty" colspan="${fields.length+(automaticCamada?0:1)}">Todavía no hay registros.</td></tr>`}</tbody></table></div>`;
+$('#addCamada')?.addEventListener('click',openCamadaForm);$('#add')?.addEventListener('click',()=>openForm());
+ document.querySelectorAll('[data-egg-add]').forEach(b=>b.onclick=()=>{if(confirm('¿Confirmas que deseas registrar 1 huevo para esta gallina?'))addEgg(+b.dataset.eggAdd)});
+ document.querySelectorAll('[data-brood-start]').forEach(b=>b.onclick=()=>startBrooding(+b.dataset.broodStart));
+ document.querySelectorAll('[data-brood-stop]').forEach(b=>b.onclick=()=>stopBrooding(+b.dataset.broodStop));
+ document.querySelectorAll('[data-missing-today]').forEach(b=>b.onclick=()=>markMissing(+b.dataset.missingToday));
+ document.querySelectorAll('[data-appeared]').forEach(b=>b.onclick=()=>markAppeared(+b.dataset.appeared));
+ if(current==='FOTO')hydratePhotoImages(el);
+ $('#editGeneral')?.addEventListener('click',()=>openForm(0));document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openForm(+b.dataset.edit));document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{let i=+b.dataset.del;if(confirm('¿Eliminar este registro?')){if(current==='DATOS PERSONALES'){permanentlyDeleteBird(i);syncCamadas();syncFemalePonerFields();syncReign();}else {const removed=db[current][i];db[current].splice(i,1);if(current==='FOTO'&&removed?.__photoKey)deletePhoto(removed.__photoKey).catch(()=>{});}save();render()}})}
+
+// Gestión persistente de puesta e incubación. Las fechas se guardan en hora local del teléfono.
+function localDateKey(d=new Date()){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function dateAtLocalMidnight(key){if(!key)return null;const m=String(key).match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?new Date(+m[1],+m[2]-1,+m[3]):null}
+function dayDiff(a,b){const x=dateAtLocalMidnight(a),y=dateAtLocalMidnight(b);return x&&y?Math.floor((y-x)/86400000):null}
+function markMissing(i){
+ const b=(db['DATOS PERSONALES']||[])[i];if(!b||b.DESAPARECIDO)return;
+ b.DESAPARECIDO=localDateKey();b.__missingReason='Marcado desaparecido automáticamente';
+ save();render();
+}
+function markAppeared(i){
+ const b=(db['DATOS PERSONALES']||[])[i];if(!b||!b.DESAPARECIDO)return;
+ if(!confirm('¿Confirmas que este pollo apareció? Se cancelará únicamente la eliminación por desaparecido.'))return;
+ b.DESAPARECIDO='';delete b.__missingReason;
+ save();render();
+}
+function birdPonerRow(b){
+ const letter=String(b?.['TIPO DE PONEDORA']||'').trim().toUpperCase();
+ return (db['DATOS DE PONEDORAS']||[]).find(r=>String(r.TIPO||'').trim().toUpperCase()===letter);
+}
+function start27DayElimination(b,reason,now=new Date()){
+ if(!b||b['ELIM 27 DIA'])return false;
+ b['ELIM 27 DIA']=localDateKey(now);b.__eliminationReason=reason;
+ // El ave deja de ejercer sus cargos inmediatamente.
+ b['TIPO R']='N/D';
+ if(b.SEXO==='F'){
+  const row=birdPonerRow(b);
+  if(row){row.__incubationImmobilized=false;row['I-INM']='';row['F-INM']='';}
+  if(b.PONE==='SI'){b.PONE='NO';b.PONIENDO='N/D';}
+  // Se libera cualquier letra que tuviera, aunque en ese momento PONE sea NO.
+  b['TIPO DE PONEDORA']='---';b['C/PONEDORA']='---';b['N/PONEDORA']='---';b['I/PONEDORA']='---';
+ }
+ delete b.__pendiente_eliminacion_rey;delete b.__pendingPrinceElimination;delete b.__pendiente_letra_ponedora;
+ return true;
+}
+function permanentlyDeleteBird(i){
+ const birds=db['DATOS PERSONALES']||[],b=birds[i];if(!b)return;
+ const photoId=String(b['ID FOTO']||'').trim();
+ const letter=String(b['TIPO DE PONEDORA']||'').trim().toUpperCase();
+ if(letter){const row=birdPonerRow(b);if(row){row.__incubationImmobilized=false;row['I-INM']='';row['F-INM']='';}}
+ if(photoId)db.FOTO=(db.FOTO||[]).filter(x=>String(x['ID FOTO']||'').trim()!==photoId);
+ birds.splice(i,1);
+ renumberCamadaHierarchy(b.CAMADA,b.SEXO);
+}
+function renumberCamadaHierarchy(camada,sex){
+ if(!['M','F'].includes(sex)||!camada)return;
+ const same=(db['DATOS PERSONALES']||[]).filter(x=>x.SEXO===sex&&String(x.CAMADA||'')===String(camada)&&x.JERARQUIA&&x.JERARQUIA!=='---');
+ same.sort((a,b)=>hierarchyNumber(a.JERARQUIA)-hierarchyNumber(b.JERARQUIA));
+ same.forEach((x,i)=>{const next=hierarchyLabel(sex,i+1);x.JERARQUIA=next;});
+}
+function processAutomaticDeletions(now=new Date()){
+ const birds=db['DATOS PERSONALES']||[];let changed=false;
+ // Primero se evalúan los relevos de reinado, que generan las marcas pendientes.
+ syncReign();
+ for(let i=birds.length-1;i>=0;i--){
+  const b=birds[i];
+  const missingAge=b.DESAPARECIDO?dayDiff(b.DESAPARECIDO,localDateKey(now)):null;
+  const eliminationAge=b['ELIM 27 DIA']?dayDiff(b['ELIM 27 DIA'],localDateKey(now)):null;
+  if((missingAge!==null&&missingAge>=30)||(eliminationAge!==null&&eliminationAge>=27)){
+   permanentlyDeleteBird(i);changed=true;continue;
+  }
+ }
+ for(const b of birds){
+  if(b['ELIM 27 DIA'])continue;
+  const months=birdMonths(b);if(months<0)continue;
+  const role=String(b['TIPO R']||'');
+  if(b.__pendiente_eliminacion_rey){if(role==='N/D'){changed=start27DayElimination(b,'Rey de 3 años sustituido por un Príncipe elegible',now)||changed;}continue;}
+  if(b.__pendingPrinceElimination){changed=start27DayElimination(b,'Príncipe sustituido al cumplir 11 meses',now)||changed;continue;}
+  if(b.SEXO==='M'&&role==='Rey'&&months>=36){
+   const father=(db['DATOS PERSONALES']||[]).some(x=>x.SEXO==='M'&&x['TIPO R']==='Padre Rey');
+   const successor=(db['DATOS PERSONALES']||[]).some(x=>x!==b&&x.SEXO==='M'&&x['TIPO R']==='Príncipe'&&birdMonths(x)>=10);
+   if(father&&successor)changed=start27DayElimination(b,'Rey de 3 años sustituido',now)||changed;
+  }
+  if(b.SEXO==='M'&&role==='Príncipe'&&months>=11){
+   const successor=(db['DATOS PERSONALES']||[]).some(x=>x!==b&&x.SEXO==='M'&&x['TIPO R']==='Príncipe'&&birdMonths(x)>=0);
+   if(successor)changed=start27DayElimination(b,'Príncipe sustituido',now)||changed;
+  }
+  if(b.SEXO==='F'&&!['Reina','Madre Reina'].includes(role)&&months>=48){
+   if(b.PONE==='NO')changed=start27DayElimination(b,'Gallinita de 4 años que no pone',now)||changed;
+   else if(b.PONE==='SI'){
+    const row=birdPonerRow(b),immobile=row?row.INMOVILIDAD:(b['I/PONEDORA']==='SI'?'SI':'NO');
+    if(immobile==='NO')changed=start27DayElimination(b,'Ponedora de 4 años',now)||changed;
+   }
+  }
+ }
+ if(changed){syncCamadas();syncFemalePonerFields();applyImmobilizationStates(now);save();}
+ return changed;
+}
+function eggCount(b){const n=Number(b.__eggCount??(b.PONIENDO==='NO'||b.PONIENDO==='---'?'0':b.PONIENDO));return Number.isFinite(n)&&n>0?Math.floor(n):0}
+function isBrooding(b){return !!b.__broodStartedAt && b.ENCUBANDO!=='NO' && b.ENCUBANDO!=='---'}
+function canStartBrooding(b,d=new Date()){return b.SEXO==='F'&&b.PONE==='SI'&&eggCount(b)>0&&!isBrooding(b)&&b.__lastEggAt===localDateKey(d)&&d.getHours()>=20}
+function addEgg(i){const b=db['DATOS PERSONALES'][i];if(!b||b.SEXO!=='F'||b.PONE!=='SI'||isBrooding(b))return;const today=localDateKey();if(b.__lastEggIncrementDate===today){alert('Ya registraste un huevo de esta gallina hoy. Solo se permite +1H una vez al día.');return;}{const row=(db['DATOS DE PONEDORAS']||[]).find(x=>String(x.TIPO||'').toUpperCase()===String(b['TIPO DE PONEDORA']||'').toUpperCase());if(row&&row.__incubationImmobilized){row.__incubationImmobilized=false;row['I-INM']='';row['F-INM']='';}applyImmobilizationStates()}const n=eggCount(b)+1;b.__eggCount=n;b.PONIENDO=String(n);b.__lastEggIncrementDate=today;b.__lastEggAt=today;if(!b.__firstEggAt){b.__firstEggAt=today;b['DIA DE PRIMERA P']=today;}b['DIA DE ULTIMA P']=today;save();render()}
+function startBrooding(i){const b=db['DATOS PERSONALES'][i];if(!b||!canStartBrooding(b))return;const n=eggCount(b),now=new Date(),day=['D','L','M','X','J','V','S'][now.getDay()],date=localDateKey();b.__broodEggs=n;b.__broodStartedAt=now.toISOString();b.ENCUBANDO=`(${n})[${day}/${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()}]`;b.__eggCount=0;b.PONIENDO='NO';b['DIA DE PRIMERA P']='';b['DIA DE ULTIMA P']='';b.__firstEggAt='';b.__lastEggAt='';b.__lastEggIncrementDate='';{const row=(db['DATOS DE PONEDORAS']||[]).find(x=>String(x.TIPO||'').toUpperCase()===String(b['TIPO DE PONEDORA']||'').toUpperCase());if(row&&(!['Reina','Madre Reina'].includes(b['TIPO R'])||row.__prpImmobilized)){row.__incubationImmobilized=true;row['I-INM']=date;const f=new Date(now.getFullYear(),now.getMonth(),now.getDate()+150);row['F-INM']=localDateKey(f);row.INMOVILIDAD='SI';if(!['Reina','Madre Reina'].includes(b['TIPO R']))b['I/PONEDORA']='SI';}}applyImmobilizationStates(now);save();render()}
+function stopBrooding(i){const b=db['DATOS PERSONALES'][i];if(!b||!isBrooding(b))return;b.ENCUBANDO='NO';b.__broodStoppedAt=new Date().toISOString();delete b.__broodStartedAt;save();render()}
+function currentPRPLetter(){const st=getPRPState(),p=Number(st.currentPeriod)||1;return String(st.selections?.[String(p)]||'').toUpperCase()}
+function removeEggs(b,n){const count=eggCount(b),take=Math.min(count,Math.max(0,n));b.__eggCount=count-take;b.PONIENDO=b.__eggCount?String(b.__eggCount):'NO';return take}
+function processEggAutomation(now=new Date()){
+ applyImmobilizationStates(now);
+ const today=localDateKey();let changed=false;
+ // El fin automático de incubación se revisa continuamente, no espera a las 20:30.
+ (db['DATOS PERSONALES']||[]).forEach(b=>{if(isBrooding(b)){const started=new Date(b.__broodStartedAt);if(Number.isFinite(started.getTime())&&now-started>=25*86400000){b.ENCUBANDO='NO';b.__broodAutoEndedAt=now.toISOString();delete b.__broodStartedAt;const row=(db['DATOS DE PONEDORAS']||[]).find(x=>String(x.TIPO||'').toUpperCase()===String(b['TIPO DE PONEDORA']||'').toUpperCase());if(row&&row.__incubationImmobilized){row.__incubationImmobilized=false;row['I-INM']='';row['F-INM']='';}changed=true;}}});
+ applyImmobilizationStates(now);
+ if(now.getHours()<20||(now.getHours()===20&&now.getMinutes()<30)){if(changed)save();return changed;}
+ (db['DATOS PERSONALES']||[]).forEach(b=>{
+  if(b.SEXO!=='F'||b.PONE!=='SI')return;
+  if(isBrooding(b))return;
+  if(b.__eggAutomationDay===today)return;
+  const count=eggCount(b);if(!count){b.__eggAutomationDay=today;return;}
+  const first=b.__firstEggAt||b['DIA DE PRIMERA P'],last=b.__lastEggAt||b['DIA DE ULTIMA P'];
+  // Reglas de umbral y antigüedad: se ejecutan independientemente del nivel y del reinado.
+  if(count>=16&&b.__lastEggAt&&dayDiff(b.__lastEggAt,today)>=0){removeEggs(b,15);}
+  const firstAge=first?dayDiff(first,today):null;
+  if(firstAge!==null&&firstAge>=28){removeEggs(b,Math.max(0,eggCount(b)-1));}
+  const lastAge=last?dayDiff(last,today):null;
+  if(lastAge!==null&&lastAge>=7){removeEggs(b,eggCount(b));b.PONIENDO='NO';b['DIA DE PRIMERA P']='';b['DIA DE ULTIMA P']='';b.__firstEggAt='';b.__lastEggAt='';}
+  else if(![currentPRPLetter()].includes(String(b['TIPO DE PONEDORA']||'').toUpperCase())&&!['Reina','Madre Reina'].includes(b['TIPO R'])){
+   const level=String(b['N/PONEDORA']||'').trim().toUpperCase(),collection=isEggCollectionDay(now),laidToday=b.__lastEggAt===today;
+   if(eggCount(b)>1&&(level==='N¹'||(level==='N²'&&collection)||(level==='N³'&&collection&&laidToday)))removeEggs(b,1);
+  }
+  b.__eggAutomationDay=today;changed=true;
+ });
+ if(changed)save();return changed;
+}
+function getMaxPonedoras(){
+ const rec=(db['DATOS GENERALES']&&db['DATOS GENERALES'][0])||{};
+ const raw=Array.isArray(rec['MAXIMO DE PONEDORAS'])?rec['MAXIMO DE PONEDORAS'][0]:rec['MAXIMO DE PONEDORAS'];
+ const n=Number(raw);
+ return Number.isInteger(n)&&n>=1&&n<=9997&&(n-1)%3===0?n:13;
+}
+function alphaId(n){
+ let out='';
+ while(n>0){n--;out=String.fromCharCode(65+n%26)+out;n=Math.floor(n/26)}
+ return out;
+}
+function ponedoraIds(){
+ const max=getMaxPonedoras();
+ const base=Array.from({length:max-1},(_,i)=>alphaId(i+1));
+ return {base,special:alphaId(max)+'°',max};
+}
+function cycleForLetter(letter){
+ const n=(()=>{let v=0;for(const ch of letter){v=v*26+ch.charCodeAt(0)-64}return v})();
+ return ['CICLO ALFA','CICLO BETA','CICLO GAMA'][(n-1)%3];
+}
+function prpOptions(){
+ // La identificación especial (°) nunca es la PRP; solo copia su ciclo y nivel.
+ return ponedoraIds().base;
+}
+function refreshPRPChoices(selected=''){
+ const select=$('#prpLetter');if(!select)return;
+ select.innerHTML=prpOptions().map(x=>`<option value="${esc(x)}" ${x===selected?'selected':''}>${esc(x)}</option>`).join('');
+ if(!selected)select.value=prpOptions()[0]||'';
+}
+function applyImmobilizationStates(now=new Date()){
+ const st=getPRPState(),period=Number(st.currentPeriod)||1;
+ const currentLetter=String(st.selections[String(period)]||'').trim().toUpperCase();
+ const nextLetter=String(st.prpImmobilizedPeriods[String(period+1)]||'').trim().toUpperCase();
+ const rows=db['DATOS DE PONEDORAS']||[];
+ rows.forEach(row=>{
+  const letter=String(row.TIPO||'').trim().toUpperCase();
+  const prpActive=!!letter&&(letter===currentLetter||letter===nextLetter);
+  let incubationActive=!!row.__incubationImmobilized||!!row['F-INM'];
+  if(row['F-INM']){
+   const end=dateAtLocalMidnight(row['F-INM']);
+   if(end&&now>=end){row.__incubationImmobilized=false;row['I-INM']='';row['F-INM']='';incubationActive=false;}
+  }
+  row.__prpImmobilized=prpActive;
+  row.INMOVILIDAD=(prpActive||incubationActive)?'SI':'NO';
+ });
+ (db['DATOS PERSONALES']||[]).forEach(b=>{
+  if(b.SEXO!=='F'||['Reina','Madre Reina'].includes(b['TIPO R']))return;
+  const letter=String(b['TIPO DE PONEDORA']||'').trim().toUpperCase();
+  const row=rows.find(r=>String(r.TIPO||'').trim().toUpperCase()===letter);
+  if(row)b['I/PONEDORA']=row.INMOVILIDAD==='SI'?'SI':'NO';
+ });
+}
+function syncPonedoras(){
+ rotateCyclesIfNeeded();
+ const general=(db['DATOS GENERALES']&&db['DATOS GENERALES'][0])||{};
+ const ids=ponedoraIds();
+ const old=db['DATOS DE PONEDORAS']||[];const byType=new Map();
+ old.forEach(r=>{const t=String(r.TIPO||'').trim().toUpperCase();if(t&&!byType.has(t))byType.set(t,r)});
+ const state=getPRPState();
+ const currentLetter=state.selections[String(state.currentPeriod)]||'';
+ const rows=ids.base.map(letter=>{
+  const col=cycleForLetter(letter);
+  const r=byType.get(letter)||{NOMBRE:'',PRP:'NO',INMOVILIDAD:'', 'I-INM':'','F-INM':''};
+  const owner=(db['DATOS PERSONALES']||[]).find(b=>String(b['TIPO DE PONEDORA']||'').trim().toUpperCase()===letter);
+  r.NOMBRE=owner?String(owner.NOMBRE||'').trim():'';
+  const cells=Array.isArray(general[col])?general[col]:[];
+  r.TIPO=letter;r.CICLO=col.replace('CICLO ','');r.NIVEL=String(cells[1]||cells[0]||'').trim();r.PRP=letter===currentLetter?'SI':'NO';
+  return r;
+ });
+ const specialType=ids.special;
+ const mrow=byType.get(specialType)||byType.get('M°')||old.find(r=>String(r.TIPO||'').trim().endsWith('°'))||{NOMBRE:'',PRP:'NO',INMOVILIDAD:'','I-INM':'','F-INM':''};
+ const specialOwner=(db['DATOS PERSONALES']||[]).find(b=>String(b['TIPO DE PONEDORA']||'').trim().toUpperCase()===specialType);
+ mrow.NOMBRE=specialOwner?String(specialOwner.NOMBRE||'').trim():'';
+ mrow.TIPO=specialType;mrow.PRP='NO';
+ const currentCycle=currentLetter&&currentLetter!==specialType?cycleForLetter(currentLetter.replace(/°$/,'')):'';
+ if(currentCycle){const cells=Array.isArray(general[currentCycle])?general[currentCycle]:[];mrow.CICLO=currentCycle.replace('CICLO ','');mrow.NIVEL=String(cells[1]||cells[0]||'').trim();}
+ else {mrow.CICLO='';mrow.NIVEL='';}
+ db['DATOS DE PONEDORAS']=[...rows,mrow];
+ applyImmobilizationStates();
+ save();
+ return db['DATOS DE PONEDORAS'];
+}
+function renderPonedoras(el){
+ const rows=syncPonedoras(),fields=schemas['DATOS DE PONEDORAS'];
+ el.innerHTML=`<div class="headrow"><div><h1>DATOS DE PONEDORAS</h1><div class="sub">${rows.length-1} identificaciones disponibles y una fila especial ${esc(ponedoraIds().special)} vinculada a la PRP actual</div></div></div><div class="note">NOMBRE se copia automáticamente desde DATOS PERSONALES según la letra asignada; si cambias el nombre o la letra, se actualiza. TIPO y CICLO son fijos. NIVEL se actualiza automáticamente desde la casilla de nivel de cada ciclo en DATOS GENERALES. La inmovilidad combina dos causas independientes: incubación (con I-INM/F-INM) y PRP (sin esas fechas). La PRP actual y la PRP siguiente desde el inicio de Gama anterior permanecen inmovilizadas. La fila especial nunca es PRP: siempre muestra PRP = NO. Copia automáticamente el CICLO y NIVEL de la PRP actual, y aparece en la columna de ese ciclo en DATOS GENERALES.</div><div class="tablewrap"><table><thead><tr>${fields.map(f=>`<th>${f[0]}</th>`).join('')}<th>ACCIONES</th></tr></thead><tbody>${rows.map((r,i)=>`<tr>${fields.map(([name])=>`<td>${esc(r[name])||'—'}</td>`).join('')}<td>${i===rows.length-1?'<span class="muted">Reservado</span>':`<button class="btn secondary small" data-pon-edit="${i}">Editar</button>`}</td></tr>`).join('')}</tbody></table></div>`;
+ el.querySelectorAll('[data-pon-edit]').forEach(b=>b.onclick=()=>openForm(+b.dataset.ponEdit));
+}
+
+
+function getPRPState(){
+ let st=db.PRP_STATE;
+ if(!st||typeof st!=='object'||Array.isArray(st))st={currentPeriod:1,selections:{},processedGama:{}};
+ if(!Number.isInteger(st.currentPeriod)||st.currentPeriod<1)st.currentPeriod=1;
+ if(!st.selections||typeof st.selections!=='object')st.selections={};
+ if(!st.processedGama||typeof st.processedGama!=='object')st.processedGama={};
+ if(!st.prpImmobilizedPeriods||typeof st.prpImmobilizedPeriods!=='object')st.prpImmobilizedPeriods={};
+ db.PRP_STATE=st;return st;
+}
+function syncPRPCells(){
+ const record=(db['DATOS GENERALES']&&db['DATOS GENERALES'][0])||null;if(!record)return;
+ const st=getPRPState();const keys=Object.keys(st.selections).map(Number).filter(Number.isFinite).sort((a,b)=>a-b);
+ record.PRP=keys.map(n=>`Período ${n}: ${st.selections[String(n)]}`);
+ if(!record.PRP.length)record.PRP=[''];
+ save();
+}
+function openPRPForm(period){
+ const st=getPRPState();
+ const selectedPeriod=Number(period||st.currentPeriod||1);
+ $('#prpPeriod').value=selectedPeriod;
+ $('#prpMode').value='random';
+ refreshPRPChoices(st.selections[String(selectedPeriod)]||'');
+ $('#prpLetterField').style.display='none';
+ $('#prpMode').onchange=()=>{$('#prpLetterField').style.display=$('#prpMode').value==='manual'?'':'none'};
+ $('#prpPeriod').onchange=()=>{refreshPRPChoices(st.selections[String($('#prpPeriod').value)]||'')};
+ $('#prpModal').classList.add('open');
+}
+function closePRPForm(){$('#prpModal').classList.remove('open');$('#prpForm').reset()}
+$('#closePRPModal').onclick=closePRPForm;$('#cancelPRPForm').onclick=closePRPForm;
+$('#prpForm').onsubmit=e=>{
+ e.preventDefault();const period=String(Math.max(1,Math.floor(Number($('#prpPeriod').value)||1))),mode=$('#prpMode').value;
+ const st=getPRPState();
+ const available=prpOptions();const selected=mode==='manual'?$('#prpLetter').value:available[Math.floor(Math.random()*available.length)];
+ if(st.selections[period]&&st.selections[period]!==selected&&!confirm(`El período ${period} ya tiene PRP ${st.selections[period]}. ¿Deseas reemplazarla por ${selected}?`))return;
+ st.selections[period]=selected;
+ db.PRP_STATE=st;syncPRPCells();closePRPForm();render();
+};
+function parseCycle(value){
+ const s=String(value||'').trim().replace(/\s+/g,' ');
+ const m=s.match(/^(Alfa|Beta|Gama)\s*:\s*(\d{2})\/(\d{2})\/(\d{4})\s+(\d{2}):(\d{2})\s*[»>]\s*([pvoi])\s*[»>]\s*(\d{2})\/(\d{2})\/(\d{4})\s+(\d{2}):(\d{2})$/i);
+ if(!m)return null;
+ const start=new Date(+m[4],+m[3]-1,+m[2],+m[5],+m[6]);const end=new Date(+m[10],+m[9]-1,+m[8],+m[11],+m[12]);
+ const valid=(d,y,mo,day,h,mi)=>d.getFullYear()===+y&&d.getMonth()===+mo-1&&d.getDate()===+day&&d.getHours()===+h&&d.getMinutes()===+mi;
+ if(!valid(start,m[4],m[3],m[2],m[5],m[6])||!valid(end,m[10],m[9],m[8],m[11],m[12])||end<=start)return null;
+ return {name:m[1],start,end};
+}
+function chooseRandomPRP(period){
+ const st=getPRPState();if(st.selections[String(period)])return;
+ const available=prpOptions();st.selections[String(period)]=available[Math.floor(Math.random()*available.length)];
+ db.PRP_STATE=st;syncPRPCells();
+}
+function processPRPForCycle(value){
+ const c=parseCycle(value);if(!c)return;
+ const st=getPRPState();
+ if(c.name==='Gama'&&Date.now()>=c.start.getTime()){
+  const key=c.start.toISOString();
+  if(!st.processedGama[key]){
+   const immobilizePeriod=st.currentPeriod+1;
+   const selectPeriod=st.currentPeriod+2;
+   chooseRandomPRP(selectPeriod);
+   const nextPRP=String(st.selections[String(immobilizePeriod)]||'').toUpperCase();
+   if(nextPRP)st.prpImmobilizedPeriods[String(immobilizePeriod)]=nextPRP;
+   st.processedGama[key]=true;db.PRP_STATE=st;save();
+  }
+ }
+}
+function parseCycleEnd(value){
+ const s=String(value||'').trim().replace(/\s+/g,' ');
+ const m=s.match(/^(Alfa|Beta|Gama)\s*:\s*(\d{2})\/(\d{2})\/(\d{4})\s+(\d{2}):(\d{2})\s*[»>]\s*([pvoi])\s*[»>]\s*(\d{2})\/(\d{2})\/(\d{4})\s+(\d{2}):(\d{2})$/i);
+ if(!m)return null;
+ const start=new Date(+m[4],+m[3]-1,+m[2],+m[5],+m[6]);
+ const end=new Date(+m[10],+m[9]-1,+m[8],+m[11],+m[12]);
+ const valid=(d,y,mo,day,h,mi)=>d.getFullYear()===+y&&d.getMonth()===+mo-1&&d.getDate()===+day&&d.getHours()===+h&&d.getMinutes()===+mi;
+ if(!valid(start,m[4],m[3],m[2],m[5],m[6])||!valid(end,m[10],m[9],m[8],m[11],m[12])||end<=start)return null;
+ return end;
+}
+function decrementCycleLevels(record){
+ const columns=['CICLO ALFA','CICLO BETA','CICLO GAMA'];
+ const next={'N³':'N²','N²':'N¹','N¹':'N³'};
+ for(const name of columns){
+  const cells=Array.isArray(record[name])?record[name]:[];
+  const index=cells.length>1?1:0;
+  const level=String(cells[index]||'').trim().toUpperCase();
+  if(next[level])cells[index]=next[level];
+  record[name]=cells;
+ }
+}
+function rotateCyclesIfNeeded(){
+ const record=(db['DATOS GENERALES']&&db['DATOS GENERALES'][0])||null;
+ if(!record)return false;
+ const current=Array.isArray(record['CICLO ACTUAL'])?record['CICLO ACTUAL']:[String(record['CICLO ACTUAL']||'')];
+ const upcoming=Array.isArray(record['PROXIMOS 3 CICLOS'])?record['PROXIMOS 3 CICLOS']:[String(record['PROXIMOS 3 CICLOS']||''),'',''];
+ let changed=false;
+ while(String(current[0]||'').trim()&&String(upcoming[0]||'').trim()){
+  processPRPForCycle(current[0]);
+  const end=parseCycleEnd(current[0]);
+  if(!end||Date.now()<end.getTime())break;
+  const previousName=(parseCycle(current[0])||{}).name;
+  const nextName=(parseCycle(upcoming[0])||{}).name;
+  decrementCycleLevels(record);
+  if(previousName==='Gama'&&nextName==='Alfa'){const st=getPRPState();st.currentPeriod++;db.PRP_STATE=st;record['PERIODO ACTUAL']=[String(st.currentPeriod)];save();}
+  current[0]=String(upcoming.shift()||'');
+  while(upcoming.length<3)upcoming.push('');
+  changed=true;
+ }
+ record['CICLO ACTUAL']=current;
+ record['PROXIMOS 3 CICLOS']=upcoming.slice(0,3);
+ while(record['PROXIMOS 3 CICLOS'].length<3)record['PROXIMOS 3 CICLOS'].push('');
+ processPRPForCycle(current[0]);
+ if(changed)save();
+ return changed;
+}
+
+function renderGeneral(el){
+ rotateCyclesIfNeeded();
+ const fields=schemas['DATOS GENERALES'];
+ const defaults={'DR':2,'CICLO ALFA':8,'CICLO BETA':8,'CICLO GAMA':8,'PRP':1,'PERIODO ACTUAL':1,'PROXIMOS 3 CICLOS':3};
+ let record=(db['DATOS GENERALES']&&db['DATOS GENERALES'][0])||{};
+ fields.forEach(([name])=>{let v=record[name];if(Array.isArray(v)){if(name==='PRP'&&v.length===0)v=[''];}else if(v!==undefined&&v!==null&&String(v)!==''){record[name]=[String(v)];}else{record[name]=Array.from({length:defaults[name]||1},()=> '');}});
+ if(!String(record['MAXIMO DE PONEDORAS'][0]||'').trim())record['MAXIMO DE PONEDORAS']=['13'];
+ const st=getPRPState();
+ let visiblePeriod=Math.max(1,Math.floor(Number(record['PERIODO ACTUAL'][0])||st.currentPeriod||1));
+ if(st.currentPeriod!==visiblePeriod)st.currentPeriod=visiblePeriod;
+ record['PERIODO ACTUAL']=[String(visiblePeriod)];
+ const fixedDR=['[Di-Imp (D; L; M); Di-Par (J; V; S); Me-Imp (X-Imp); Me-Par (X-Par)]','Hora 20:00-20:30'];
+ const ids=ponedoraIds();
+ const currentLetter=st.selections[String(visiblePeriod)]||'';
+ const specialCycle=currentLetter&&currentLetter!==ids.special?cycleForLetter(currentLetter):'';
+ const baseLetters={};
+ for(const name of ['CICLO ALFA','CICLO BETA','CICLO GAMA']){
+  const group=ids.base.filter(letter=>cycleForLetter(letter)===name);
+  baseLetters[name]=['','',...group,...(specialCycle===name?[ids.special]:[]),''];
+ }
+ let cycleLettersChanged=false;
+ for(const [name,values] of Object.entries(baseLetters)){
+  const existing=Array.isArray(record[name])?record[name].slice():[];
+  let level=String(existing.length>=2?existing[1]:existing[0]||'');
+  let normalized=[ '', level, ...values.slice(2) ];
+  if(JSON.stringify(existing)!==JSON.stringify(normalized)){record[name]=normalized;cycleLettersChanged=true;}
+ }
+ let drChanged=false;
+ for(let i=0;i<2;i++){if(record.DR[i]!==fixedDR[i]){record.DR[i]=fixedDR[i];drChanged=true;}}
+ if(record.DR.length!==2){record.DR=fixedDR.slice();drChanged=true;}
+ db['DATOS GENERALES']=[record];db.PRP_STATE=st;
+ if(drChanged||cycleLettersChanged)save();
+ const birds=db['DATOS PERSONALES']||[];
+ const total=birds.length;
+ const male=birds.filter(b=>String(b.SEXO||'').trim().toUpperCase()==='M').length;
+ const female=birds.filter(b=>String(b.SEXO||'').trim().toUpperCase()==='F').length;
+ const undefinedSex=birds.filter(b=>!['M','F'].includes(String(b.SEXO||'').trim().toUpperCase())).length;
+ const automatic={'TOTAL GENERAL ACTUAL':String(total),'TOTAL M':`${male}M${undefinedSex?`+${undefinedSex}N/D`:''}`,'TOTAL F':`${female}F${undefinedSex?`+${undefinedSex}N/D`:''}`};
+ const cell=(name,i,value)=>{
+  const isAuto=Object.prototype.hasOwnProperty.call(automatic,name),isFixed=name==='DR',isPRP=name==='PRP',isCycle=Object.prototype.hasOwnProperty.call(baseLetters,name),isLevel=isCycle&&i===1,isCycleLetter=isCycle&&i>=2,isDynamicM=false,isCycleEnd=false;
+  const shown=isAuto?automatic[name]:value;
+  if(name==='MAXIMO DE PONEDORAS')return `<div class="general-cell"><select aria-label="Máximo de ponedoras" data-max-ponedoras>${Array.from({length:3333},(_,i)=>1+i*3).map(n=>`<option value="${n}" ${Number(shown||13)===n?'selected':''}>${n}</option>`).join('')}</select></div>`;
+  if(name==='PERIODO ACTUAL')return `<div class="general-cell"><input type="number" min="1" step="1" inputmode="numeric" aria-label="PERIODO ACTUAL" data-period-current value="${esc(visiblePeriod)}"></div>`;
+  if(isLevel)return `<div class="general-cell"><select aria-label="Nivel ${esc(name)}" data-general="${esc(name)}" data-index="1"><option value="" ${!shown?'selected':''}>Elegir nivel</option><option value="N¹" ${shown==='N¹'?'selected':''}>N¹</option><option value="N²" ${shown==='N²'?'selected':''}>N²</option><option value="N³" ${shown==='N³'?'selected':''}>N³</option></select></div>`;
+  return `<div class="general-cell"><input aria-label="${esc(name)} ${i+1}" ${isAuto?'readonly data-auto-total="true"':''} ${(isFixed||isCycleLetter||isDynamicM||isCycleEnd||isPRP)?'readonly aria-readonly="true" class="fixed-cell"':''} data-general="${esc(name)}" data-index="${i}" value="${esc(shown)}" placeholder="Celda ${i+1}"></div>`;
+ };
+ el.innerHTML=`<div class="headrow"><div><h1>DATOS GENERALES</h1><div class="sub">Máximo de ponedoras: valores válidos 1, 4, 7, 10... hasta 9997. La cantidad elegida coordina las letras de ciclos, la tabla de ponedoras y las opciones de PRP.</div></div><div class="actions"><button class="btn" id="addCycle">+ Agregar ciclo</button><button class="btn secondary" id="managePRP">Configurar PRP</button><span class="muted" style="font-size:12px">Se guarda automáticamente</span></div></div><div class="general-sheet">${fields.map(([name])=>{let values=record[name]||[];return `<section class="general-col"><h3>${esc(name)}</h3>${values.map((v,i)=>cell(name,i,v)).join('')}</section>`}).join('')}</div><div class="note">PERIODO ACTUAL determina la PRP que reina. Si el período elegido aún no tiene PRP, puedes asignarla manualmente o aleatoriamente desde Configurar PRP. Al comenzar Gama se selecciona aleatoriamente la PRP del período siguiente; al terminar Gama, el período avanza y CICLO ACTUAL pasa a Alfa del período siguiente. La identificación especial (última letra con °) nunca es la PRP: copia el ciclo y el nivel de la PRP actual y aparece en la columna de ese ciclo. Las demás identificaciones se distribuyen intercaladas: Alfa 1,4,7...; Beta 2,5,8...; Gama 3,6,9.... Los niveles N¹, N² y N³ retroceden automáticamente en cada rotación. DR permanece fijo. Formato de ciclos: Alfa/Beta/Gama: DD/MM/AAAA HH:mm»p/v/o/i»DD/MM/AAAA HH:mm.</div>`;
+ el.querySelectorAll('[data-general]:not([data-auto-total]):not([readonly])').forEach(input=>input.addEventListener('input',()=>{record[input.dataset.general][+input.dataset.index]=input.value;save()}));
+ el.querySelectorAll('select[data-general]').forEach(select=>select.addEventListener('change',()=>{record[select.dataset.general][+select.dataset.index]=select.value;save();syncPonedoras()}));
+ const maxInput=el.querySelector('[data-max-ponedoras]');
+ maxInput.addEventListener('change',()=>{
+  const n=Number(maxInput.value);
+  if(!Number.isInteger(n)||n<1||n>9997||(n-1)%3!==0){alert('Elige un máximo válido: 1, 4, 7, 10... hasta 9997.');maxInput.value=String(getMaxPonedoras());return;}
+  const previousMax=getMaxPonedoras();
+  const oldSpecial=ponedoraIds().special;
+  record['MAXIMO DE PONEDORAS']=[String(n)];
+  const nextSpecial=ponedoraIds().special;
+  const available=prpOptions();
+  const st=getPRPState();
+  const invalid=Object.keys(st.selections).filter(k=>st.selections[k]!==oldSpecial&&!available.includes(st.selections[k]));
+  if(invalid.length&&!confirm(`Las PRP ${invalid.map(k=>`Período ${k}: ${st.selections[k]}`).join(', ')} dejan de estar disponibles con el nuevo máximo. Se asignarán nuevas PRP aleatorias para esos períodos. ¿Continuar?`)){
+   record['MAXIMO DE PONEDORAS']=[String(previousMax)];maxInput.value=String(previousMax);return;
+  }
+  Object.keys(st.selections).forEach(k=>{
+   if(st.selections[k]===oldSpecial)st.selections[k]=nextSpecial;
+   else if(!available.includes(st.selections[k]))st.selections[k]=available[Math.floor(Math.random()*available.length)];
+  });
+  db.PRP_STATE=st;
+  save();syncPRPCells();syncPonedoras();renderGeneral($('#content'));
+ });
+ const periodInput=el.querySelector('[data-period-current]');
+ periodInput.addEventListener('change',()=>{
+  const next=Math.max(1,Math.floor(Number(periodInput.value)||1));
+  const state=getPRPState();state.currentPeriod=next;record['PERIODO ACTUAL']=[String(next)];db.PRP_STATE=state;save();
+  if(!state.selections[String(next)])openPRPForm(next);
+  else {syncPonedoras();renderGeneral($('#content'));}
+ });
+ $('#addCycle').onclick=openCycleForm;
+ $('#managePRP').onclick=()=>openPRPForm(getPRPState().currentPeriod);
+ syncPonedoras();
+}
+function renderGrid(el){let g=db.NOMBRE_GRID;el.innerHTML=`<div class="headrow"><div><h1>NOMBRE</h1><div class="sub">Tabla personalizable · 15 columnas × 27 filas. Escribe los encabezados en la primera fila.</div></div><button class="btn secondary" id="clearGrid">Limpiar tabla</button></div><div class="sheet"><table><tbody>${g.map((row,r)=>`<tr>${row.map((v,c)=>`<td><input aria-label="Fila ${r+1}, columna ${c+1}" data-r="${r}" data-c="${c}" value="${esc(v)}" placeholder="${r===0?'Campo '+(c+1):''}"></td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="note">Los cambios se guardan automáticamente en el dispositivo al salir de cada celda.</div>`;document.querySelectorAll('[data-r]').forEach(inp=>{inp.addEventListener('change',()=>{g[+inp.dataset.r][+inp.dataset.c]=inp.value;save()})});$('#clearGrid').onclick=()=>{if(confirm('¿Vaciar las 27 filas y las 15 columnas?')){db.NOMBRE_GRID=Array.from({length:27},()=>Array(15).fill(''));save();render()}}}
+function parseCamada(code){
+ const m=String(code||'').trim().toUpperCase().match(/^(\d+)([A-Z])(\d{2})(\d{2})(\d{2})$/);
+ if(!m)return null;
+ const prefix=Number(m[1]),letter=m[2].charCodeAt(0)-64,day=Number(m[3]),month=Number(m[4]),year=2000+Number(m[5]);
+ const date=new Date(year,month-1,day);
+ if(date.getFullYear()!==year||date.getMonth()!==month-1||date.getDate()!==day)return null;
+ return {code:String(code).trim().toUpperCase(),number:prefix*26+letter,day,month,year,date};
+}
+function ageFromCamada(info){
+ const now=new Date();let months=(now.getFullYear()-info.year)*12+(now.getMonth()+1-info.month);
+ if(now.getDate()<info.day)months--;
+ if(months<0)return null;
+ const years=Math.floor(months/12),rest=months%12;
+ return years?`${years}A ${rest}M`:`${months}M`;
+}
+function monthsFromCamada(info){
+ const now=new Date();let months=(now.getFullYear()-info.year)*12+(now.getMonth()+1-info.month);
+ if(now.getDate()<info.day)months--;
+ return months;
+}
+function applyBirdRules(record){
+ const info=parseCamada(record.CAMADA);
+ if(!info)return record;
+ const months=monthsFromCamada(info);
+ record.CAMADA=info.code;
+ record.EDAD=ageFromCamada(info);
+ if(months>=3&&record.SEXO==='M'){
+  for(const name of ['PONE','PONIENDO','DIA DE ULTIMA P','DIA DE PRIMERA P','ENCUBANDO','TIPO DE PONEDORA','C/PONEDORA','N/PONEDORA','I/PONEDORA'])record[name]='---';
+ }
+ if(months<3){
+  record.NOMBRE=info.code;
+  record.SEXO='ND';
+  const exceptions=new Set(['NOMBRE','CAMADA','EDAD','SEXO','DESAPARECIDO','ELIM 27 DIA','ID FOTO']);
+  for(const [name] of schemas['DATOS PERSONALES'])if(!exceptions.has(name))record[name]='---';
+  record.ETAPA='---';
+  return record;
+ }
+ if(record.SEXO==='F')record.CANTA='---';
+ if(record.SEXO==='F'&&record.PONE==='SI')record.ETAPA='Gallina';
+ else if(record.SEXO==='M'&&record.CANTA==='SI')record.ETAPA='Gallo';
+ else if(record.SEXO==='M')record.ETAPA=months<=4?'Pollo':'Gallito';
+ else if(record.SEXO==='F')record.ETAPA=months<=4?'Polluela':'Gallinita';
+ else record.ETAPA='---';
+ return record;
+}
+function birdMonths(b){const info=parseCamada(b.CAMADA);return info?monthsFromCamada(info):-1}
+function hierarchyNumber(v){const m=String(v||'').match(/^(\d+)/);return m?Number(m[1]):(String(v||'').match(/^[P]/)?1:0)}
+function hierarchyLabel(sex,n){return sex==='M'?(n===1?'PMC':`${n}°MC`):(n===1?'PFC':`${n}°FC`)}
+function hierarchyChoices(b,index){
+ const sex=b.SEXO,cam=String(b.CAMADA||'');if(!['M','F'].includes(sex)||birdMonths(b)<3)return [];
+ const same=(db['DATOS PERSONALES']||[]).filter((x,i)=>i!==index&&x.SEXO===sex&&String(x.CAMADA||'')===cam&&x.JERARQUIA&&x.JERARQUIA!=='---');
+ const used=new Set(same.map(x=>String(x.JERARQUIA)));
+ const count=(db['DATOS PERSONALES']||[]).filter((x,i)=>i!==index&&x.SEXO===sex&&String(x.CAMADA||'')===cam).length+1;
+ const out=[];for(let n=1;n<=count;n++){const lab=hierarchyLabel(sex,n);if(!used.has(lab)||b.JERARQUIA===lab)out.push(lab)}return out;
+}
+function syncReign(){
+ const birds=db['DATOS PERSONALES']||[];if(!birds.length)return false;let changed=false;
+ const eligible=(sex)=>birds.map((b,i)=>({b,i,months:birdMonths(b),cam:parseCamada(b.CAMADA)})).filter(x=>x.b.SEXO===sex&&!x.b['ELIM 27 DIA']&&!x.b.DESAPARECIDO&&x.months>=3&&x.cam&&x.b.JERARQUIA&&x.b.JERARQUIA!=='---');
+ const females=eligible('F'),males=eligible('M');
+ const sortHierarchy=(a,b)=>hierarchyNumber(a.b.JERARQUIA)-hierarchyNumber(b.b.JERARQUIA);
+ // Princesa: camada con nacimiento más reciente; dentro de ella, número de jerarquía mayor.
+ // No se usa el número secuencial del código de camada, porque puede no reflejar la fecha real.
+ const princessCandidate=()=>females
+  .filter(x=>!['Reina','Madre Reina'].includes(x.b['TIPO R']))
+  .sort((a,b)=>b.cam.date.getTime()-a.cam.date.getTime()||hierarchyNumber(b.b.JERARQUIA)-hierarchyNumber(a.b.JERARQUIA))[0];
+ const princeCandidate=()=>males.filter(x=>!['Rey','Padre Rey'].includes(x.b['TIPO R']))
+  .sort((a,b)=>a.cam.date.getTime()-b.cam.date.getTime()||sortHierarchy(a,b))[0];
+ // Recalcular también cuando ya existe una Princesa: si otra candidata tiene prioridad,
+ // la anterior deja el cargo y se asigna a la candidata correcta.
+ const princess=princessCandidate();
+ if(princess){
+  for(const x of females){if(x.b['TIPO R']==='Princesa'&&x.i!==princess.i){x.b['TIPO R']='N/D';changed=true}}
+  if(princess.b['TIPO R']!=='Princesa'){princess.b['TIPO R']='Princesa';changed=true}
+ }
+ let prince=males.find(x=>x.b['TIPO R']==='Príncipe');
+ const bestPrince=princeCandidate();
+ if(prince&&prince.months>=11){
+  const replacement=males.filter(x=>x.i!==prince.i&&!['Rey','Padre Rey'].includes(x.b['TIPO R']))
+   .sort((a,b)=>a.cam.date.getTime()-b.cam.date.getTime()||sortHierarchy(a,b))[0];
+  if(replacement){prince.b.__pendingPrinceElimination=true;prince.b['TIPO R']='N/D';replacement.b['TIPO R']='Príncipe';prince=replacement;changed=true}
+ }else if(bestPrince&&(!prince||bestPrince.i!==prince.i)){
+  if(prince){prince.b['TIPO R']='N/D';changed=true}
+  bestPrince.b['TIPO R']='Príncipe';prince=bestPrince;changed=true;
+ }
+ // Si no hay sustituto elegible, el Príncipe puede superar los once meses.
+ // Una Reina de seis años pasa a Madre Reina solo cuando existe una Princesa sustituta.
+ const queens=females.filter(x=>x.b['TIPO R']==='Reina');
+ if(queens.length&&princess){for(const q of queens){if(q.months>=72){q.b['TIPO R']='Madre Reina';changed=true}}}
+ // Si no existe Reina, la Princesa ocupa el puesto.
+ if(!females.some(x=>x.b['TIPO R']==='Reina')&&princess){princess.b['TIPO R']='Reina';changed=true}
+ // El Príncipe puede ser Rey desde los diez meses.
+ let king=males.find(x=>x.b['TIPO R']==='Rey');
+ const father=males.find(x=>x.b['TIPO R']==='Padre Rey');
+ if(!king&&prince&&prince.months>=10){prince.b['TIPO R']='Rey';king=prince;changed=true}
+ if(king&&king.months>=36){
+  // Solo el Príncipe vigente puede sustituir al Rey, y debe tener al menos diez meses.
+  const successor=males.find(x=>x.i!==king.i&&x.b['TIPO R']==='Príncipe');
+  if(!father){if(successor&&successor.months>=10){king.b['TIPO R']='Padre Rey';successor.b['TIPO R']='Rey';changed=true}}
+  else if(successor&&successor.months>=10){king.b['TIPO R']='N/D';king.b.__pendiente_eliminacion_rey=true;successor.b['TIPO R']='Rey';changed=true}
+ }
+ // Si el registro se elimina en una fase futura, se conserva la marca interna hasta entonces.
+ for(const b of birds){const sex=b.SEXO;const allowed=sex==='M'?['N/D','Príncipe','Rey','Padre Rey']:sex==='F'?['N/D','Princesa','Reina','Madre Reina']:['N/D'];if(!allowed.includes(b['TIPO R'])){b['TIPO R']='N/D';changed=true}}
+ return changed;
+}
+function femaleLetterOccupancy(excludeIndex=-1){
+ const used=new Set();
+ (db['DATOS PERSONALES']||[]).forEach((b,i)=>{
+  if(i!==excludeIndex&&b.SEXO==='F'&&!['Reina','Madre Reina'].includes(b['TIPO R'])){
+   const v=String(b['TIPO DE PONEDORA']||'').trim().toUpperCase();if(v&&v!=='---')used.add(v);
+  }
+ });
+ return used;
+}
+function prpPriorityLetters(){
+ const st=getPRPState(),p=Number(st.currentPeriod)||1,ids=ponedoraIds();
+ return [st.selections[String(p)],st.selections[String(p+1)],st.selections[String(p+2)]]
+  .map(x=>String(x||'').trim().toUpperCase()).filter((x,i,a)=>x&&ids.base.includes(x)&&a.indexOf(x)===i);
+}
+function assignFemalePonerLetter(bird,index=-1,manualValue=null){
+ if(!bird||bird.SEXO!=='F'||['Reina','Madre Reina'].includes(bird['TIPO R'])){
+  if(bird&&['Reina','Madre Reina'].includes(bird['TIPO R']))bird['TIPO DE PONEDORA']='---';
+  return {letter:'',pending:false};
+ }
+ const used=femaleLetterOccupancy(index),ids=ponedoraIds();
+ if(manualValue!==null){
+  const wanted=String(manualValue||'').trim().toUpperCase();
+  if(!wanted||wanted==='---'){bird['TIPO DE PONEDORA']='---';return {letter:'',pending:false};}
+  if(!ids.base.includes(wanted)){return {error:'La identificación elegida no existe en DATOS DE PONEDORAS.'};}
+  if(used.has(wanted)){return {error:`La identificación ${wanted} ya está asignada a otra ponedora.`};}
+  bird['TIPO DE PONEDORA']=wanted;return {letter:wanted,pending:false};
+ }
+ if(bird['PONE']!=='SI')return {letter:String(bird['TIPO DE PONEDORA']||''),pending:false};
+ const existing=String(bird['TIPO DE PONEDORA']||'').trim().toUpperCase();
+ if(existing&&existing!=='---'&&ids.base.includes(existing))return {letter:existing,pending:false};
+ const priority=prpPriorityLetters();
+ let letter=priority.find(x=>!used.has(x));
+ if(!letter){const available=ids.base.filter(x=>!used.has(x));if(available.length)letter=available[Math.floor(Math.random()*available.length)];}
+ if(!letter){
+  // Si todas las letras están ocupadas, se sustituye una ponedora activa y no inmovilizada.
+  const candidates=(db['DATOS PERSONALES']||[]).map((x,i)=>({x,i})).filter(({x,i})=>i!==index&&x.SEXO==='F'&&x.PONE==='SI'&&!x['ELIM 27 DIA']&&!['Reina','Madre Reina'].includes(x['TIPO R'])&&String(x['TIPO DE PONEDORA']||'').trim()&&x['TIPO DE PONEDORA']!=='---'&&(()=>{const row=birdPonerRow(x);return row?row.INMOVILIDAD==='NO':x['I/PONEDORA']!=='SI'})());
+  if(candidates.length){const victim=candidates[Math.floor(Math.random()*candidates.length)],freed=String(victim.x['TIPO DE PONEDORA']).trim().toUpperCase();start27DayElimination(victim.x,'Sustitución por falta de letras de ponedora');if(freed&&freed!=='---'){bird['TIPO DE PONEDORA']=freed;delete bird.__pendiente_letra_ponedora;return {letter:freed,pending:false};}}
+  bird['TIPO DE PONEDORA']='---';bird.__pendiente_letra_ponedora=true;
+  return {letter:'',pending:true};
+ }
+ bird['TIPO DE PONEDORA']=letter;delete bird.__pendiente_letra_ponedora;
+ return {letter,pending:false};
+}
+function syncFemalePonerFields(){
+ const birds=db['DATOS PERSONALES']||[],ponedoras=syncPonedoras();
+ const byType=new Map(ponedoras.map(r=>[String(r.TIPO||'').trim().toUpperCase(),r]));
+ birds.forEach((b,i)=>{
+  if(b.SEXO!=='F')return;
+  if(['Reina','Madre Reina'].includes(b['TIPO R'])){
+   const reign=b['TIPO R'];b['TIPO DE PONEDORA']=reign;b['C/PONEDORA']=reign;b['N/PONEDORA']=reign;b['I/PONEDORA']=reign;return;
+  }
+  const assigned=assignFemalePonerLetter(b,i);
+  const letter=assigned.letter;
+  if(!letter||letter==='---'){
+   if(b['PONE']==='SI'&&!b['TIPO DE PONEDORA'])b['TIPO DE PONEDORA']='---';
+   if(!b['TIPO DE PONEDORA'])b['TIPO DE PONEDORA']='---';
+   if(!b['C/PONEDORA'])b['C/PONEDORA']='---';
+   if(!b['N/PONEDORA'])b['N/PONEDORA']='---';
+   return;
+  }
+  const row=byType.get(letter);if(!row)return;
+  b['C/PONEDORA']=row.CICLO||'---';
+  b['N/PONEDORA']=row.NIVEL||'---';
+  // I/PONEDORA queda reservado hasta definir la automatización de ID de ponedoras.
+  if(!b['I/PONEDORA'])b['I/PONEDORA']='---';
+ });
+}
+function availableFemaleLetterChoices(bird,index=-1){
+ const used=femaleLetterOccupancy(index),current=String(bird?.['TIPO DE PONEDORA']||'').trim().toUpperCase();
+ return ponedoraIds().base.filter(x=>!used.has(x)||x===current);
+}
+function syncCamadas(){
+ const grouped=new Map();
+ for(const bird of (db['DATOS PERSONALES']||[])){
+  const info=parseCamada(bird.CAMADA);if(!info)continue;
+  const g=grouped.get(info.code)||{info,count:0};g.count++;grouped.set(info.code,g);
+ }
+ db['DATOS DE CAMADA']=Array.from(grouped.values()).map(({info,count})=>({
+  'ID CAMADA':info.code,'CANT.':count,'NO. CAMADA':info.number,'DIA':info.day,
+  'MES':['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][info.month-1],
+  'AÑO':info.year
+}));
+}
+function openForm(index=null){
+ editIndex=index;let fields=schemas[current],record=index===null?{}:{...db[current][index]};
+ $('#formTitle').textContent=index===null?'Nuevo registro':`Editar registro · ${current}`;
+ $('#formFields').innerHTML=fields.map(([name,type,opts])=>{let value=record[name]??'';if(current==='DATOS PERSONALES'&&name==='TIPO R'){const sx=record.SEXO||'ND';const choices=sx==='M'?['N/D','Príncipe','Rey','Padre Rey']:sx==='F'?['N/D','Princesa','Reina','Madre Reina']:['N/D'];return `<div class="field"><label>TIPO R</label><select name="TIPO R">${choices.map(o=>`<option value="${o}" ${value===o?'selected':''}>${o}</option>`).join('')}</select></div>`}if(current==='DATOS PERSONALES'&&name==='JERARQUIA'){const opts=hierarchyChoices(record,index===null?-1:index);return `<div class="field"><label>JERARQUÍA</label><select name="JERARQUIA"><option value="">Seleccionar</option><option value="---" ${value==='---'?'selected':''}>---</option>${opts.map(o=>`<option value="${o}" ${value===o?'selected':''}>${o}</option>`).join('')}</select></div>`}if(current==='DATOS PERSONALES'&&name==='TIPO DE PONEDORA'){const sx=record.SEXO||'ND';const opts=sx==='F'&&!['Reina','Madre Reina'].includes(record['TIPO R'])?availableFemaleLetterChoices(record,index===null?-1:index):[];return `<div class="field"><label>TIPO DE PONEDORA</label><select name="TIPO DE PONEDORA" ${sx!=='F'||['Reina','Madre Reina'].includes(record['TIPO R'])?'disabled':''}><option value="---" ${!value||value==='---'?'selected':''}>---</option>${opts.map(o=>`<option value="${esc(o)}" ${value===o?'selected':''}>${esc(o)}</option>`).join('')}</select><div class="sub">Asignación automática al poner por primera vez; también puedes elegir una identificación libre.</div></div>`}if(current==='DATOS PERSONALES'&&name==='PONIENDO'){return `<div class="field"><label>PONIENDO · cantidad actual de huevos</label><input name="PONIENDO" type="number" min="0" step="1" value="${esc(String(eggCount(record)))}" ${record.SEXO!=='F'||record.PONE!=='SI'?'disabled':''}><div class="sub">Ajustar esta cantidad no registra una puesta ni modifica las fechas de primera o última puesta.</div></div>`}if(current==='DATOS PERSONALES'&&name==='ENCUBANDO'){return `<div class="field"><label>ENCUBANDO</label><select name="ENCUBANDO" ${record.SEXO!=='F'||record.PONE!=='SI'?'disabled':''}><option value="NO" ${!isBrooding(record)?'selected':''}>NO</option><option value="SI" ${isBrooding(record)?'selected':''}>SI</option></select><div class="sub">Puedes registrar manualmente el inicio de incubación.</div></div>`}if(current==='DATOS PERSONALES'&&name==='DESAPARECIDO')return `<div class="field"><label>DESAPARECIDO · fecha de desaparición</label><input name="DESAPARECIDO" type="date" value="${esc(value)}"><div class="sub">Déjalo vacío si no está desaparecido. Puedes introducir la fecha manualmente; el contador de 30 días comienza desde esa fecha.</div></div>`;if(type==='select')return `<div class="field"><label>${name}</label><select name="${esc(name)}"><option value="">Seleccionar</option><option value="---" ${value==='---'?'selected':''}>---</option>${opts.map(o=>`<option ${value===o?'selected':''}>${o}</option>`).join('')}</select></div>`;if(type==='file')return `<div class="field"><label>${name}</label><input type="file" name="${esc(name)}" accept="image/*"><div class="sub">${record.__photoKey?'Ya hay una foto guardada. Selecciona otra para reemplazarla.':'Selecciona una imagen del teléfono.'}</div></div>`;return `<div class="field"><label>${name}</label><input name="${esc(name)}" type="${type}" value="${esc(value)}" ${(current==='DATOS DE PONEDORAS'&&['NOMBRE','TIPO','CICLO','NIVEL'].includes(name))?'readonly aria-readonly="true"':''} ${name==='ENCUBANDO'&&current==='DATOS PERSONALES'?'readonly aria-readonly="true"':''} ${name==='CAMADA'?'placeholder="Ej.: 0A270126"':''} ${name==='FECHA DE LA ULTIMA ACTUALIZACIÓN'?'placeholder="Fecha y hora"':''}></div>`}).join('')+(current==='DATOS PERSONALES'?`<div class="field"><label>INICIO DE INCUBACIÓN</label><input name="__broodStartDate" type="date" value="${esc(record.__broodStartedAt?localDateKey(new Date(record.__broodStartedAt)):'')}"><div class="sub">Fecha de inicio de la incubación.</div></div><div class="field"><label>CANTIDAD DE HUEVOS AL INICIAR INCUBACIÓN</label><input name="__broodEggCount" type="number" min="0" step="1" value="${esc(String(record.__broodEggs??eggCount(record)))}"><div class="sub">Indica cuántos huevos tiene la gallina al comenzar a incubar.</div></div><div class="note" style="grid-column:1/-1">Formato de CAMADA: número de camada + día + mes + año. Ejemplo: 0A270126. La edad, ETAPA, JERARQUÍA y TIPO R se gestionan según las reglas del registro. JERARQUÍA se elige manualmente y TIPO R puede ajustarse manualmente; las reglas automáticas pueden cambiarlo cuando corresponda. Menores de 3 meses: NOMBRE y SEXO se asignan automáticamente y las demás casillas indicadas quedan bloqueadas.</div>`:'');
+ $('#modal').classList.add('open');
+ if(current==='DATOS PERSONALES'){
+  const updateFields=()=>{
+   const camada=$('[name="CAMADA"]');const info=parseCamada(camada.value);if(!info)return;
+   const months=monthsFromCamada(info);const age=$('[name="EDAD"]');if(age)age.value=ageFromCamada(info);
+   const young=months<3;
+   const exceptions=new Set(['CAMADA','EDAD','NOMBRE','DESAPARECIDO','ELIM 27 DIA','ID FOTO']);
+   fields.forEach(([name])=>{
+    const input=$(`[name="${CSS.escape(name)}"]`);if(!input)return;
+    if(young){
+     if(name==='NOMBRE')input.value=info.code;
+     else if(name==='SEXO')input.value='ND';
+     else if(!exceptions.has(name)){if(input.type==='date')input.type='text';input.value='---';}
+     input.disabled=!exceptions.has(name)&&name!=='SEXO';
+     if(name==='NOMBRE'||name==='SEXO')input.disabled=true;
+    }else{
+     input.disabled=false;
+     if(schemas['DATOS PERSONALES'].find(f=>f[0]===name)?.[1]==='date'&&input.type==='text'&&input.value==='---'){input.value='';input.type='date';}
+     if(name==='ETAPA')input.value=computeStageFromForm(months);
+    }
+   });
+   const nameInput=$('[name="NOMBRE"]');if(young&&nameInput)nameInput.value=info.code;
+  };
+  const computeStageFromForm=(months)=>{const sex=$('[name="SEXO"]')?.value,canta=$('[name="CANTA"]')?.value,pone=$('[name="PONE"]')?.value;if(sex==='F'&&pone==='SI')return 'Gallina';if(sex==='M'&&canta==='SI')return 'Gallo';if(sex==='M')return months<=4?'Pollo':'Gallito';if(sex==='F')return months<=4?'Polluela':'Gallinita';return '---'};
+  $('[name="CAMADA"]')?.addEventListener('input',updateFields);
+  $('[name="CAMADA"]')?.addEventListener('change',updateFields);
+  const updateCantaBySex=()=>{const sex=$('[name="SEXO"]')?.value;const canta=$('[name="CANTA"]');if(!canta)return;if(sex==='F'){canta.value='---';canta.disabled=true;}else{const info=parseCamada($('[name="CAMADA"]')?.value);const young=info&&monthsFromCamada(info)<3;canta.disabled=!!young;}};
+  const updatePonedoraBySex=()=>{
+   const sex=$('[name="SEXO"]')?.value;
+   const info=parseCamada($('[name="CAMADA"]')?.value);
+   const young=!!(info&&monthsFromCamada(info)<3);
+   const restricted=['PONE','PONIENDO','DIA DE ULTIMA P','DIA DE PRIMERA P','ENCUBANDO','TIPO DE PONEDORA','C/PONEDORA','N/PONEDORA','I/PONEDORA'];
+   restricted.forEach(name=>{
+    const input=$(`[name="${name}"]`);if(!input)return;
+    if(sex==='M'&&!young){if(input.type==='date')input.type='text';input.value='---';input.disabled=true;}
+    else if(!young){input.disabled=false;if(input.type==='text'&&input.value==='---'&&schemas['DATOS PERSONALES'].find(f=>f[0]===name)?.[1]==='date'){input.value='';input.type='date';}}
+    else {if(input.type==='date')input.type='text';input.value='---';input.disabled=true;}
+   });
+  };
+  const refreshPonerType=()=>{const sel=$('[name="TIPO DE PONEDORA"]'),sx=$('[name="SEXO"]')?.value,tr=$('[name="TIPO R"]')?.value;if(!sel)return;const allowed=sx==='F'&&!['Reina','Madre Reina'].includes(tr);const current=sel.value||record['TIPO DE PONEDORA']||'---';const temp={...record,SEXO:sx,'TIPO R':tr,'TIPO DE PONEDORA':current};const opts=allowed?availableFemaleLetterChoices(temp,index===null?-1:index):[];sel.innerHTML='<option value="---">---</option>'+opts.map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join('');sel.value=opts.includes(current)?current:'---';sel.disabled=!allowed;};
+  ['SEXO','CANTA','PONE','TIPO R'].forEach(name=>$(`[name="${name}"]`)?.addEventListener('change',()=>{updateCantaBySex();updatePonedoraBySex();const info=parseCamada($('[name="CAMADA"]')?.value);if(info&&monthsFromCamada(info)>=3){const etapa=$('[name="ETAPA"]');if(etapa)etapa.value=computeStageFromForm(monthsFromCamada(info));}const tr=$('[name="TIPO R"]');if(tr&&name==='SEXO'){const sx=$('[name="SEXO"]').value,opts=sx==='M'?['N/D','Príncipe','Rey','Padre Rey']:sx==='F'?['N/D','Princesa','Reina','Madre Reina']:['N/D'];tr.innerHTML=opts.map(o=>`<option value="${o}">${o}</option>`).join('');tr.value=opts.includes(record['TIPO R'])?record['TIPO R']:'N/D';}refreshPonerType();const j=$('[name="JERARQUIA"]');if(j){const temp={...record,SEXO:$('[name="SEXO"]').value,CAMADA:$('[name="CAMADA"]').value,JERARQUIA:j.value};const opts=hierarchyChoices(temp,index===null?-1:index);j.innerHTML='<option value="">Seleccionar</option>'+opts.map(o=>`<option value="${o}">${o}</option>`).join('');}}));
+  $('[name="CAMADA"]')?.addEventListener('input',()=>{updatePonedoraBySex();updateCantaBySex();const j=$('[name="JERARQUIA"]');if(j){const temp={...record,SEXO:$('[name="SEXO"]').value,CAMADA:$('[name="CAMADA"]').value,JERARQUIA:j.value};const opts=hierarchyChoices(temp,index===null?-1:index);j.innerHTML='<option value="">Seleccionar</option><option value="---">---</option>'+opts.map(o=>`<option value="${o}">${o}</option>`).join('');if(opts.includes(temp.JERARQUIA))j.value=temp.JERARQUIA;}});
+  if(record.CAMADA){updateFields();updateCantaBySex();updatePonedoraBySex();}refreshPonerType();
+ }
+}
+function closeForm(){$('#modal').classList.remove('open');$('#recordForm').reset()}
+$('#recordForm').onsubmit=async e=>{e.preventDefault();let record=editIndex===null?{}:{...db[current][editIndex]};for(let [name,type] of schemas[current]){let input=$(`[name="${CSS.escape(name)}"]`);if(type==='file'){if(input.files[0]){try{const blob=await compressPhoto(input.files[0]);let id=String(record['ID FOTO']||'').trim();if(!id||db.FOTO.some((x,j)=>j!==(editIndex??-1)&&String(x['ID FOTO']||'').trim()===id)){id=`F-${Date.now()}-${Math.random().toString(36).slice(2,7)}`;}const key=photoKey(registry.activeId,id);await putPhoto(key,blob);record['ID FOTO']=id;record.__photoKey=key;record[name]='';}catch(err){alert('No se pudo guardar la fotografía. Comprueba el espacio disponible en el dispositivo.');return;}}}else record[name]=input.value.trim()}
+if(current==='DATOS PERSONALES'){
+ const eggInput=$('[name="PONIENDO"]');
+ if(record.SEXO==='F'&&record.PONE==='SI'&&eggInput&&!eggInput.disabled){const n=Number(eggInput.value);if(!Number.isInteger(n)||n<0){alert('La cantidad de huevos debe ser un número entero igual o mayor que cero.');return;}record.__eggCount=n;record.PONIENDO=n?String(n):'NO';}else if(eggInput&&eggInput.disabled){record.PONIENDO=db[current][editIndex]?.PONIENDO??record.PONIENDO;record.__eggCount=db[current][editIndex]?.__eggCount??record.__eggCount;}
+ const first=record['DIA DE PRIMERA P']||'';const last=record['DIA DE ULTIMA P']||'';record.__firstEggAt=first;record.__lastEggAt=last;
+ const startDate=$('[name="__broodStartDate"]')?.value||'';
+ const broodSelect=$('[name="ENCUBANDO"]');
+ const wasBrooding=(editIndex!==null&&isBrooding(db[current][editIndex]))||!!record.__broodStartedAt&&record.ENCUBANDO!=='NO'&&record.ENCUBANDO!=='---';
+ const wantsBrooding=record.SEXO==='F'&&record.PONE==='SI'&&broodSelect&&broodSelect.value==='SI';
+ const broodEggInput=$('[name="__broodEggCount"]');
+ if(wantsBrooding){
+  const eggs=Number(broodEggInput?.value??record.__broodEggs??eggCount(record));
+  if(!Number.isInteger(eggs)||eggs<0){alert('La cantidad de huevos de incubación debe ser un número entero igual o mayor que cero.');return;}
+  const dateKey=startDate||localDateKey();const d=dateAtLocalMidnight(dateKey);
+  if(!d||d>new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())){alert('La fecha de inicio de incubación no es válida.');return;}
+  record.__broodStartedAt=d.toISOString();record.__broodEggs=eggs;record.__eggCount=0;record.PONIENDO='NO';record.__firstEggAt='';record.__lastEggAt='';record.__lastEggIncrementDate='';record['DIA DE PRIMERA P']='';record['DIA DE ULTIMA P']='';
+  const day=['D','L','M','X','J','V','S'][d.getDay()];record.ENCUBANDO=`(${eggs})[${day}/${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}]`;
+  const row=birdPonerRow(record);if(row&&(!['Reina','Madre Reina'].includes(record['TIPO R'])||row.__prpImmobilized)){row.__incubationImmobilized=true;row['I-INM']=localDateKey(d);const f=new Date(d.getFullYear(),d.getMonth(),d.getDate()+150);row['F-INM']=localDateKey(f);row.INMOVILIDAD='SI';if(!['Reina','Madre Reina'].includes(record['TIPO R']))record['I/PONEDORA']='SI';}
+ }else if(wasBrooding){record.ENCUBANDO='NO';delete record.__broodStartedAt;}
+ else if(record.__broodStartedAt&&record.ENCUBANDO!=='NO'&&record.ENCUBANDO!=='---'&&!startDate){alert('No dejes vacía la fecha de inicio mientras la gallina está incubando.');return;}
+ if(record.SEXO==='F')record.CANTA='---';
+ const info=parseCamada(record.CAMADA);
+ if(!info){alert('CAMADA no válido. Usa el formato 0A270126: código de camada, día, mes y año.');return;}
+ const age=ageFromCamada(info);
+ if(age===null){alert('La fecha de nacimiento de la CAMADA no puede ser posterior a hoy.');return;}
+ record=applyBirdRules(record);
+}
+if(current==='DATOS DE PONEDORAS'&&editIndex!==null){const oldRow=db[current][editIndex];if(record.INMOVILIDAD==='SI'){if(!record['I-INM']){alert('Para activar la inmovilidad por incubación, indica la fecha inicial.');return;}const start=dateAtLocalMidnight(record['I-INM']);if(!start){alert('La fecha inicial de inmovilidad no es válida.');return;}const end=new Date(start.getFullYear(),start.getMonth(),start.getDate()+150);record['F-INM']=localDateKey(end);record.__incubationImmobilized=true;}else{record.__incubationImmobilized=false;record['I-INM']='';record['F-INM']='';} }
+if(current==='FOTO'&&!record['ACTUALIZACIÓN'])record['ACTUALIZACIÓN']=new Date().toISOString().slice(0,10);if(current==='DATOS GENERALES'&&db[current].length&&editIndex===null)editIndex=0;if(editIndex===null)db[current].push(record);else db[current][editIndex]=record;if(current==='DATOS PERSONALES'){const savedIndex=editIndex===null?db[current].length-1:editIndex;const savedBird=db[current][savedIndex];if(savedBird.SEXO==='F'&&savedBird.PONE==='SI'){const pr= (db['DATOS DE PONEDORAS']||[]).find(x=>String(x.TIPO||'').toUpperCase()===String(savedBird['TIPO DE PONEDORA']||'').toUpperCase());if(pr&&pr.__incubationImmobilized){/* La edición de fechas/cantidad no altera por sí sola la inmovilidad. */}}const chosen=record['TIPO DE PONEDORA'];if(record.SEXO==='F'&&chosen&&chosen!=='---'){const result=assignFemalePonerLetter(db[current][savedIndex],savedIndex,chosen);if(result.error){if(editIndex===null)db[current].pop();else db[current][savedIndex]=record;alert(result.error);return;}}syncCamadas();syncReign();syncFemalePonerFields();}if(current==='DATOS DE PONEDORAS')applyImmobilizationStates();if(save()){closeForm();render()}};
+
+function openCamadaForm(){
+ $('#camadaForm').reset();
+ $('#camadaModal').classList.add('open');
+ $('#newCamadaId').focus();
+}
+function closeCamadaForm(){ $('#camadaModal').classList.remove('open'); $('#camadaForm').reset(); }
+$('#camadaForm').onsubmit=e=>{
+ e.preventDefault();
+ const raw=$('#newCamadaId').value.trim().toUpperCase();
+ const info=parseCamada(raw);
+ const qty=Number($('#newCamadaQty').value);
+ if(!info){alert('ID CAMADA no válido. Usa el formato 0A051226: código, día, mes y año.');return;}
+ if(!Number.isInteger(qty)||qty<1||qty>500){alert('La cantidad debe ser un número entero entre 1 y 500.');return;}
+ if(ageFromCamada(info)===null){alert('La fecha de nacimiento de la camada no puede ser posterior a hoy.');return;}
+ const exists=(db['DATOS DE CAMADA']||[]).some(r=>String(r['ID CAMADA']||'').toUpperCase()===info.code) || (db['DATOS PERSONALES']||[]).some(r=>String(r.CAMADA||'').toUpperCase()===info.code);
+ if(exists){alert('Ese ID de camada ya existe. Para evitar duplicar pollos, utiliza una camada nueva.');return;}
+ for(let i=0;i<qty;i++){
+  const bird={};
+  schemas['DATOS PERSONALES'].forEach(([name])=>bird[name]='');
+  bird.CAMADA=info.code;
+  db['DATOS PERSONALES'].push(applyBirdRules(bird));
+ }
+ syncCamadas();syncReign();syncFemalePonerFields();
+ if(save()){
+  closeCamadaForm();
+  current='DATOS DE CAMADA';
+  render();
+  alert(`Camada ${info.code} guardada. Se crearon ${qty} registros individuales en DATOS PERSONALES.`);
+ }
+};
+$('#closeCamadaModal').onclick=closeCamadaForm;
+$('#cancelCamadaForm').onclick=closeCamadaForm;
+$('#camadaModal').addEventListener('click',e=>{if(e.target.id==='camadaModal')closeCamadaForm()});
+
+function openCycleForm(){
+ $('#cycleModal').classList.add('open');
+ const now=new Date();const local=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,16);
+ $('#cycleStart').value=local;$('#cycleEnd').value='';$('#cycleName').value='';$('#cycleSeason').value='';
+}
+function closeCycleForm(){$('#cycleModal').classList.remove('open');$('#cycleForm').reset()}
+function formatCycleDate(value){const d=new Date(value);if(Number.isNaN(d.getTime()))return null;const p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`}
+$('#cycleForm').onsubmit=e=>{
+ e.preventDefault();
+ const name=$('#cycleName').value,season=$('#cycleSeason').value,startRaw=$('#cycleStart').value,endRaw=$('#cycleEnd').value;
+ const start=new Date(startRaw),end=new Date(endRaw);
+ if(!name||!['p','v','o','i'].includes(season)||!startRaw||!endRaw||Number.isNaN(start.getTime())||Number.isNaN(end.getTime())){alert('Completa el ciclo, la estación y las dos fechas.');return}
+ if(end<=start){alert('La fecha y hora de finalización debe ser posterior al inicio.');return}
+ let record=(db['DATOS GENERALES']&&db['DATOS GENERALES'][0])||{};
+ const asCells=(v,n)=>Array.isArray(v)?v:(v?[String(v)]:Array(n).fill(''));
+ let current=asCells(record['CICLO ACTUAL'],1),upcoming=asCells(record['PROXIMOS 3 CICLOS'],3);
+ const value=`${name}: ${formatCycleDate(startRaw)}»${season}»${formatCycleDate(endRaw)}`;
+ let target='';
+ if(!String(current[0]||'').trim()){current[0]=value;target='CICLO ACTUAL'}
+ else {let idx=upcoming.findIndex(v=>!String(v||'').trim());if(idx<0){alert('CICLO ACTUAL y los tres espacios de PRÓXIMOS 3 CICLOS están ocupados. No se ha sobrescrito ningún ciclo.');return}upcoming[idx]=value;target=`PRÓXIMOS 3 CICLOS, espacio ${idx+1}`}
+ record['CICLO ACTUAL']=current;record['PROXIMOS 3 CICLOS']=upcoming;db['DATOS GENERALES']=[record];
+ if(save()){closeCycleForm();renderGeneral($('#content'));alert(`Ciclo ${name} guardado en ${target}.`)}
+};
+$('#closeCycleModal').onclick=closeCycleForm;$('#cancelCycleForm').onclick=closeCycleForm;
+$('#cycleModal').addEventListener('click',e=>{if(e.target.id==='cycleModal')closeCycleForm()});
+
+
+const photoLightbox=$('#photoLightbox');
+$('#content').addEventListener('click',e=>{const img=e.target.closest('[data-photo-preview]');if(!img)return;$('#photoLightboxImage').src=img.src;photoLightbox.classList.add('open')});
+function closePhotoLightbox(){photoLightbox.classList.remove('open');$('#photoLightboxImage').removeAttribute('src')}
+$('#closePhotoLightbox').onclick=closePhotoLightbox;
+photoLightbox.addEventListener('click',e=>{if(e.target===photoLightbox)closePhotoLightbox()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePhotoLightbox()});
+$('#closeModal').onclick=closeForm;$('#cancelForm').onclick=closeForm;$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeForm()});
+loadRegistry();showRegistry();tick();setInterval(()=>{tick();if($('#appMain').hidden)return;const eggChanged=processEggAutomation();const rotated=rotateCyclesIfNeeded();const reignChanged=syncReign();const deletionChanged=processAutomaticDeletions();if(rotated||reignChanged||deletionChanged){syncFemalePonerFields();applyImmobilizationStates();save()}if((eggChanged||deletionChanged)&&current==='DATOS PERSONALES')render()},1000);
+</script></body></html>
